@@ -40,10 +40,9 @@ func _on_permission_result(a_granted: bool) -> void:
 
 func _scan() -> void:
 	if not wifi_scan_node.is_location_enabled():
-		_print_to_screen(
-			"The phone's Location switch is off, so Android returns no networks. Opening Location settings: turn it on, come back and scan again.",
-			true
-		)
+		var __message: String = "The phone's Location switch is off, so Android returns no networks. "
+		__message += "Opening Location settings: turn it on, come back and scan again."
+		_print_to_screen(__message, true)
 		wifi_scan_node.open_location_settings()
 		return
 	var __started: bool = wifi_scan_node.scan()
