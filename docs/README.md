@@ -89,6 +89,8 @@ func _scan() -> void:
 ## <img src="../addon/src/main/icon.png" width="20"> Methods
 - `is_available() -> bool`: the device has a Wi-Fi service
 - `has_permission() -> bool`: the location permission is granted
+- `is_location_enabled() -> bool`: the phone's main Location switch is on. Android returns no results while it is off
+- `open_location_settings()`: opens Android's Location settings screen so the player can turn the switch on
 - `request_permission()`: shows Android's location prompt; the answer arrives as `permission_result`
 - `scan() -> bool`: asks Android for a fresh scan; `false` when throttled or not allowed
 - `get_results() -> Array`: the latest results, strongest first; empty without the permission or the native plugin
@@ -103,7 +105,7 @@ func _scan() -> void:
 <a name="things-to-know"></a>
 
 ## <img src="../addon/src/main/icon.png" width="20"> Things to know
-- **The phone's Location switch must be on.** With it off, the list is empty even when the permission is granted. Tell your players, or check the result and explain.
+- **The phone's Location switch must be on.** With it off, the list is empty even when the permission is granted. Check `is_location_enabled()` and, if it is off, explain why and call `open_location_settings()`.
 - **The one-time permission expires when the app closes**, so the prompt comes back each session unless the player picks "While using the app".
 - **Android throttles foreground scans** to about four every two minutes. A throttled `scan()` returns `false` and `get_results()` keeps returning the previous results.
 - Scanning uses `WifiManager.startScan()`, which Android has deprecated. It works on current devices, but a callback-based scan may replace it later.

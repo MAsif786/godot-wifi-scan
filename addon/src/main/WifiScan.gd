@@ -55,6 +55,23 @@ func has_permission() -> bool:
 	return false
 
 
+## True when the phone's main Location switch is on. Android returns no scan results while it is off, even with
+## the permission granted.
+func is_location_enabled() -> bool:
+	if _plugin_singleton:
+		return _plugin_singleton.is_location_enabled()
+	GmpLogger.log_error("%s plugin not initialized" % PLUGIN_SINGLETON_NAME)
+	return false
+
+
+## Opens Android's Location settings screen so the player can turn the switch on.
+func open_location_settings() -> void:
+	if _plugin_singleton:
+		_plugin_singleton.open_location_settings()
+	else:
+		GmpLogger.log_error("%s plugin not initialized" % PLUGIN_SINGLETON_NAME)
+
+
 ## Shows Android's location prompt. The answer arrives as the permission_result signal.
 func request_permission() -> void:
 	if _plugin_singleton:

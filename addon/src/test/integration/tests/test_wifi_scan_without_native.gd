@@ -51,6 +51,10 @@ func test_checks_fail_safely_without_native() -> void:
 	expect_error("%s plugin not initialized" % SINGLETON_NAME)
 	assert_false(_node.scan())
 	expect_error("%s plugin not initialized" % SINGLETON_NAME)
+	assert_false(_node.is_location_enabled())
+	expect_error("%s plugin not initialized" % SINGLETON_NAME)
+	_node.open_location_settings()
+	expect_error("%s plugin not initialized" % SINGLETON_NAME)
 
 
 func test_application_resumed_retries_singleton_lookup() -> void:

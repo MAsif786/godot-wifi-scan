@@ -7,9 +7,13 @@ package org.godotengine.plugin.wifiscan;
 import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.wifi.ScanResult;
+import android.location.LocationManager;
 import android.net.wifi.WifiManager;
+import android.os.Build;
+import android.provider.Settings;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -85,6 +89,36 @@ public class WifiScanPlugin extends GodotPlugin {
 		}
 		int state = activity.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION);
 		return state == PackageManager.PERMISSION_GRANTED;
+	}
+
+	/**
+	 * True when the phone's main Location switch is on. Android returns no scan results while it is off, even with the
+	 * permission granted.
+	 */
+	@UsedByGodot
+	public boolean is_location_enabled() {
+		Activity activity = getActivity();
+		if (activity == null) {
+			return false;
+		}
+		LocationManager manager = (LocationManager) activity.getSystemService(Context.LOCATION_SERVICE);
+		if (manager == null) {
+			return false;
+		}
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+			return manager.isLocationEnabled();
+		}
+		return manager.isProviderEnabled(LocationManager.GPS_PROVIDER)
+				|| manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER);
+	}
+
+	/** Opens Android's Location settings screen so the player can turn the switch on. No permission is needed. */
+	@UsedByGodot
+	public void open_location_settings() {
+		Activity activity = getActivity();
+		if (activity != null) {
+			activity.startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
+		}
 	}
 
 	/** Shows Android's location prompt. The answer arrives as the permission_result signal. */
