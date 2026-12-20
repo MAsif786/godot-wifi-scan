@@ -109,7 +109,7 @@ func _scan() -> void:
 - **The one-time permission expires when the app closes**, so the prompt comes back each session unless the player picks "While using the app".
 - **Android throttles foreground scans** to about four every two minutes. A throttled `scan()` returns `false` and `get_results()` keeps returning the previous results.
 - Scanning uses `WifiManager.startScan()`, which Android has deprecated. It works on current devices, but a callback-based scan may replace it later.
-- Targets Godot 4.8. Tested on one Samsung phone (Android 16): 14 networks listed with the permission and Location switch on. Not yet tested: other phones, `NEARBY_WIFI_DEVICES` (Android 13 and later) as an alternative to the location permission, battery cost over a long run.
+- Targets Godot 4.8. Tested with Godot 4.8 on one Samsung phone (Android 15): with the permission and Location switch on, it listed 16 networks, matching Android's own scan list (same count, frequency and signal; ids match the hashed hardware addresses). With the Location switch off, `is_location_enabled()` was false and `open_location_settings()` opened the settings screen. Not yet tested: other phones, `NEARBY_WIFI_DEVICES` (Android 13 and later) as an alternative to the location permission, battery cost over a long run.
 - **Privacy:** results identify networks only by a short hash, so they cannot give away a household's network name. Do not add code that logs or stores names.
 
 <a name="platform-specific-notes"></a>
