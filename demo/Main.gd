@@ -39,6 +39,12 @@ func _on_permission_result(a_granted: bool) -> void:
 
 
 func _scan() -> void:
+	if not wifi_scan_node.is_location_enabled():
+		var __message: String = "The phone's Location switch is off, so Android returns no networks. "
+		__message += "Opening Location settings: turn it on, come back and scan again."
+		_print_to_screen(__message, true)
+		wifi_scan_node.open_location_settings()
+		return
 	var __started: bool = wifi_scan_node.scan()
 	_print_to_screen("scan() started: %s (false means throttled; old results are shown)" % __started)
 	await get_tree().create_timer(3.0).timeout
