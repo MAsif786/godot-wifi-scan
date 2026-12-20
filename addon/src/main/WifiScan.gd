@@ -6,7 +6,7 @@
 @icon("icon.png")
 class_name WifiScan extends Node
 
-## Emitted with the answer after request_permission().
+## Emitted with the answer after request_permission(). Android only: there is no iOS side.
 signal permission_result(granted: bool)
 
 const PLUGIN_SINGLETON_NAME: String = "@pluginName@"

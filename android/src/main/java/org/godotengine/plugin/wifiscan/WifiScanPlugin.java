@@ -14,7 +14,6 @@ import android.net.wifi.WifiManager;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -33,6 +32,8 @@ import org.godotengine.godot.plugin.UsedByGodot;
  * channel frequency (MHz) and whether it is open. Network names (SSIDs) never leave this class, because a name such as
  * "Smith_Family_5G" identifies a household. Android needs the location permission to return scan results, and throttles
  * foreground scans to about four every two minutes (a throttled scan returns the previous results).
+ *
+ * <p>Android only. iOS offers no equivalent for ordinary apps.
  */
 public class WifiScanPlugin extends GodotPlugin {
 	public static final String CLASS_NAME = WifiScanPlugin.class.getSimpleName();
@@ -79,8 +80,11 @@ public class WifiScanPlugin extends GodotPlugin {
 	@UsedByGodot
 	public boolean has_permission() {
 		Activity activity = getActivity();
-		return activity != null
-				&& activity.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+		if (activity == null) {
+			return false;
+		}
+		int state = activity.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION);
+		return state == PackageManager.PERMISSION_GRANTED;
 	}
 
 	/** Shows Android's location prompt. The answer arrives as the permission_result signal. */
@@ -95,14 +99,16 @@ public class WifiScanPlugin extends GodotPlugin {
 			emitSignal(PERMISSION_RESULT_SIGNAL, true);
 			return;
 		}
-		activity.requestPermissions(new String[] { Manifest.permission.ACCESS_FINE_LOCATION }, PERMISSION_REQUEST_CODE);
+		activity.requestPermissions(
+				new String[] { Manifest.permission.ACCESS_FINE_LOCATION }, PERMISSION_REQUEST_CODE);
 	}
 
 	@Override
 	public void onMainRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
 		super.onMainRequestPermissionsResult(requestCode, permissions, grantResults);
 		if (requestCode == PERMISSION_REQUEST_CODE) {
-			emitSignal(PERMISSION_RESULT_SIGNAL, grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED);
+			boolean granted = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+			emitSignal(PERMISSION_RESULT_SIGNAL, granted);
 		}
 	}
 
@@ -135,7 +141,7 @@ public class WifiScanPlugin extends GodotPlugin {
 		return records.toArray();
 	}
 
-	/** The first few bytes of the SHA-256 of the hardware address, as hex: stable for a network, not reversible to a name. */
+	/** The first bytes of the SHA-256 of the hardware address, as hex: stable per network, not reversible. */
 	static String shortId(String address) {
 		try {
 			byte[] digest = MessageDigest.getInstance("SHA-256")

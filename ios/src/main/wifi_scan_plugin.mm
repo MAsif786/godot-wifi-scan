@@ -2,6 +2,8 @@
 // © 2026-present https://github.com/MAsif786
 //
 
+// iOS stub only: Wi-Fi scanning is Android only (docs/README.md).
+
 #import "wifi_scan_plugin.h"
 
 #import "wifi_scan_plugin-Swift.h"
