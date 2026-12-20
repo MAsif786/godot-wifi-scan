@@ -1,0 +1,60 @@
+#
+# Copyright (c) 2026-present https://github.com/<<GitHubUsername>>
+#
+
+[versions]
+
+# -- Android -------------------------------------------------------------------
+compileSdk = "36"
+minSdk = "24"
+buildTools = "36.1.0"
+android-gradle-plugin = "9.2.0"
+
+# -- Build tool dependencies ---------------------------------------------------
+undercouch-download-plugin = "5.6.0"
+checkstyle = "12.3.1"
+openrewrite = "7.35.0"
+rewrite-static-analysis = "2.37.0"
+node-plugin = "7.1.0"
+node-env = "22.0.0"
+kotlinx-serialization = "1.6.3"
+
+# -- Test dependencies ---------------------------------------------------------
+junit-jupiter = "6.0.3"
+mockito = "5.23.0"
+mockk = "1.13.17"
+opengl-api = "gl1.1-android-2.1_r1"
+
+# -- Godot plugin dependencies -------------------------------------------------
+# NOTE: In Godot 4.8+ exports, remote dependencies declared here are resolved inside the
+# generated project's fusedDepsLib module (com.android.fused-library), not in the app
+# module. Only platform()/enforcedPlatform() BOM entries stay in the app module.
+androidx-appcompat = "1.7.1"
+
+
+[libraries]
+
+# -- Build tool ----------------------------------------------------------------
+style-rewrite-static-analysis = { module = "org.openrewrite.recipe:rewrite-static-analysis", version.ref = "rewrite-static-analysis" }
+build-logic-kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+
+# -- Test libraries (aliases starting with "test-" are loaded as testImplementation) --
+test-junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit-jupiter" }
+test-mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockito" }
+test-mockito-junit-jupiter = { module = "org.mockito:mockito-junit-jupiter", version.ref = "mockito" }
+test-mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+
+# -- Runtime-only test libraries (aliases starting with "test-runtime-" -> testRuntimeOnly) --
+test-runtime-junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junit-jupiter" }
+test-runtime-opengl-api = { module = "org.khronos:opengl-api", version.ref = "opengl-api" }
+
+# -- Godot plugin --------------------------------------------------------------
+runtime-androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidx-appcompat" }
+
+
+[plugins]
+
+android-library = { id = "com.android.library", version.ref = "android-gradle-plugin" }
+undercouch-download = { id = "de.undercouch.download", version.ref = "undercouch-download-plugin" }
+openrewrite = { id = "org.openrewrite.rewrite", version.ref = "openrewrite" }
+node = { id = "com.github.node-gradle.node", version.ref = "node-plugin" }

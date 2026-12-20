@@ -1,0 +1,755 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0721C6A22F82629000A9BA75 /* libplugin_template_plugin.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 90CAAA9424E71FF10013969F /* libplugin_template_plugin.a */; };
+		0721C6C12F82639B00A9BA75 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0721C6C02F82639B00A9BA75 /* XCTest.framework */; platformFilter = ios; };
+		0721C6D22F82700000A9BA75 /* PluginTemplateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0721C6D02F82700000A9BA75 /* PluginTemplateTests.swift */; };
+		0721C6D32F82700000A9BA75 /* PluginTemplateLoggerTests.mm in Sources */ = {isa = PBXBuildFile; fileRef = 0721C6D12F82700000A9BA75 /* PluginTemplateLoggerTests.mm */; };
+		077F161C2FE7A01F00FFFBA5 /* plugin_template_logger.mm in Sources */ = {isa = PBXBuildFile; fileRef = 077F16142FE7A01F00FFFBA5 /* plugin_template_logger.mm */; };
+		077F161D2FE7A01F00FFFBA5 /* plugin_template_plugin.mm in Sources */ = {isa = PBXBuildFile; fileRef = 077F16162FE7A01F00FFFBA5 /* plugin_template_plugin.mm */; };
+		077F161E2FE7A01F00FFFBA5 /* plugin_template_plugin_bootstrap.mm in Sources */ = {isa = PBXBuildFile; fileRef = 077F16182FE7A01F00FFFBA5 /* plugin_template_plugin_bootstrap.mm */; };
+		077F161F2FE7A01F00FFFBA5 /* PluginTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 077F161A2FE7A01F00FFFBA5 /* PluginTemplate.swift */; };
+		07A134692FE7735400F7EB07 /* PluginTemplateTestFixtures.mm in Sources */ = {isa = PBXBuildFile; fileRef = 07A134682FE7735400F7EB07 /* PluginTemplateTestFixtures.mm */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		90CAAA9224E71FF10013969F /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "include/$(PRODUCT_NAME)";
+			dstSubfolderSpec = 16;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0721C69E2F82629000A9BA75 /* plugin_template_plugin_tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = plugin_template_plugin_tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0721C6C02F82639B00A9BA75 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = Platforms/iPhoneOS.platform/Developer/Library/Frameworks/XCTest.framework; sourceTree = DEVELOPER_DIR; };
+		0721C6D02F82700000A9BA75 /* PluginTemplateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginTemplateTests.swift; sourceTree = "<group>"; };
+		0721C6D12F82700000A9BA75 /* PluginTemplateLoggerTests.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = PluginTemplateLoggerTests.mm; sourceTree = "<group>"; };
+		077F16132FE7A01F00FFFBA5 /* plugin_template_logger.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = plugin_template_logger.h; sourceTree = "<group>"; };
+		077F16142FE7A01F00FFFBA5 /* plugin_template_logger.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = plugin_template_logger.mm; sourceTree = "<group>"; };
+		077F16152FE7A01F00FFFBA5 /* plugin_template_plugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = plugin_template_plugin.h; sourceTree = "<group>"; };
+		077F16162FE7A01F00FFFBA5 /* plugin_template_plugin.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = plugin_template_plugin.mm; sourceTree = "<group>"; };
+		077F16172FE7A01F00FFFBA5 /* plugin_template_plugin_bootstrap.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = plugin_template_plugin_bootstrap.h; sourceTree = "<group>"; };
+		077F16182FE7A01F00FFFBA5 /* plugin_template_plugin_bootstrap.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = plugin_template_plugin_bootstrap.mm; sourceTree = "<group>"; };
+		077F16192FE7A01F00FFFBA5 /* plugin_template_plugin-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "plugin_template_plugin-Bridging-Header.h"; sourceTree = "<group>"; };
+		077F161A2FE7A01F00FFFBA5 /* PluginTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginTemplate.swift; sourceTree = "<group>"; };
+		07A134672FE7735400F7EB07 /* PluginTemplateTestFixtures.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PluginTemplateTestFixtures.h; sourceTree = "<group>"; };
+		07A134682FE7735400F7EB07 /* PluginTemplateTestFixtures.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = PluginTemplateTestFixtures.mm; sourceTree = "<group>"; };
+		90CAAA9424E71FF10013969F /* libplugin_template_plugin.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libplugin_template_plugin.a; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0721C69B2F82629000A9BA75 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0721C6C12F82639B00A9BA75 /* XCTest.framework in Frameworks */,
+				0721C6A22F82629000A9BA75 /* libplugin_template_plugin.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		90CAAA9124E71FF10013969F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		073E18652F835E0400D42B57 /* fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				07A134672FE7735400F7EB07 /* PluginTemplateTestFixtures.h */,
+				07A134682FE7735400F7EB07 /* PluginTemplateTestFixtures.mm */,
+			);
+			path = fixtures;
+			sourceTree = "<group>";
+		};
+		073E186F2F835E0400D42B57 /* unit */ = {
+			isa = PBXGroup;
+			children = (
+				0721C6D02F82700000A9BA75 /* PluginTemplateTests.swift */,
+				0721C6D12F82700000A9BA75 /* PluginTemplateLoggerTests.mm */,
+			);
+			path = unit;
+			sourceTree = "<group>";
+		};
+		073E18702F835E0400D42B57 /* test */ = {
+			isa = PBXGroup;
+			children = (
+				073E18652F835E0400D42B57 /* fixtures */,
+				073E186F2F835E0400D42B57 /* unit */,
+			);
+			path = test;
+			sourceTree = "<group>";
+		};
+		077F161B2FE7A01F00FFFBA5 /* main */ = {
+			isa = PBXGroup;
+			children = (
+				077F16132FE7A01F00FFFBA5 /* plugin_template_logger.h */,
+				077F16142FE7A01F00FFFBA5 /* plugin_template_logger.mm */,
+				077F16152FE7A01F00FFFBA5 /* plugin_template_plugin.h */,
+				077F16162FE7A01F00FFFBA5 /* plugin_template_plugin.mm */,
+				077F16172FE7A01F00FFFBA5 /* plugin_template_plugin_bootstrap.h */,
+				077F16182FE7A01F00FFFBA5 /* plugin_template_plugin_bootstrap.mm */,
+				077F16192FE7A01F00FFFBA5 /* plugin_template_plugin-Bridging-Header.h */,
+				077F161A2FE7A01F00FFFBA5 /* PluginTemplate.swift */,
+			);
+			path = main;
+			sourceTree = "<group>";
+		};
+		07C98E092F3348BA002D3480 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				077F161B2FE7A01F00FFFBA5 /* main */,
+				073E18702F835E0400D42B57 /* test */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		90CAAA8B24E71FF10013969F = {
+			isa = PBXGroup;
+			children = (
+				07C98E092F3348BA002D3480 /* src */,
+				90CAAA9524E71FF10013969F /* Products */,
+				90CAAAA824E72A8A0013969F /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		90CAAA9524E71FF10013969F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				90CAAA9424E71FF10013969F /* libplugin_template_plugin.a */,
+				0721C69E2F82629000A9BA75 /* plugin_template_plugin_tests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		90CAAAA824E72A8A0013969F /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				0721C6C02F82639B00A9BA75 /* XCTest.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0721C69D2F82629000A9BA75 /* plugin_template_plugin_tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0721C6A72F82629000A9BA75 /* Build configuration list for PBXNativeTarget "plugin_template_plugin_tests" */;
+			buildPhases = (
+				0721C69A2F82629000A9BA75 /* Sources */,
+				0721C69B2F82629000A9BA75 /* Frameworks */,
+				0721C69C2F82629000A9BA75 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = plugin_template_plugin_tests;
+			productName = plugin_template_plugin_tests;
+			productReference = 0721C69E2F82629000A9BA75 /* plugin_template_plugin_tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		90CAAA9324E71FF10013969F /* plugin_template_plugin */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 90CAAA9D24E71FF10013969F /* Build configuration list for PBXNativeTarget "plugin_template_plugin" */;
+			buildPhases = (
+				90CAAA9024E71FF10013969F /* Sources */,
+				90CAAA9124E71FF10013969F /* Frameworks */,
+				90CAAA9224E71FF10013969F /* CopyFiles */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = plugin_template_plugin;
+			productName = plugin_template_plugin;
+			productReference = 90CAAA9424E71FF10013969F /* libplugin_template_plugin.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		90CAAA8C24E71FF10013969F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				ORGANIZATIONNAME = Godot;
+				TargetAttributes = {
+					0721C69D2F82629000A9BA75 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					90CAAA9324E71FF10013969F = {
+						CreatedOnToolsVersion = 11.6;
+						LastSwiftMigration = 1230;
+					};
+				};
+			};
+			buildConfigurationList = 90CAAA8F24E71FF10013969F /* Build configuration list for PBXProject "plugin" */;
+			compatibilityVersion = "Xcode 9.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 90CAAA8B24E71FF10013969F;
+			productRefGroup = 90CAAA9524E71FF10013969F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				90CAAA9324E71FF10013969F /* plugin_template_plugin */,
+				0721C69D2F82629000A9BA75 /* plugin_template_plugin_tests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0721C69C2F82629000A9BA75 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0721C69A2F82629000A9BA75 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0721C6D22F82700000A9BA75 /* PluginTemplateTests.swift in Sources */,
+				0721C6D32F82700000A9BA75 /* PluginTemplateLoggerTests.mm in Sources */,
+				07A134692FE7735400F7EB07 /* PluginTemplateTestFixtures.mm in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		90CAAA9024E71FF10013969F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				077F161C2FE7A01F00FFFBA5 /* plugin_template_logger.mm in Sources */,
+				077F161D2FE7A01F00FFFBA5 /* plugin_template_plugin.mm in Sources */,
+				077F161E2FE7A01F00FFFBA5 /* plugin_template_plugin_bootstrap.mm in Sources */,
+				077F161F2FE7A01F00FFFBA5 /* PluginTemplate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0721C6A52F82629000A9BA75 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UC9RM2H3ML;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				GODOT_DIR = "$(SRCROOT)/godot";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(CONFIGURATION_TEMP_DIR)/plugin_template_plugin.build/DerivedSources",
+					"$(SRCROOT)/test/fixtures",
+					"$(SRCROOT)/src",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(GODOT_DIR)/bin",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				OTHER_CFLAGS = (
+					"-g",
+					"-DDEBUG",
+					"-DDEBUG_ENABLED",
+					"-DDEBUG_MEMORY_ALLOC",
+					"-DDISABLE_FORCED_INLINE",
+					"-DTYPED_METHOD_BIND",
+					"-fmodules",
+					"-fobjc-arc",
+					"-fmessage-length=0",
+					"-fno-strict-aliasing",
+					"-fdiagnostics-print-source-range-info",
+					"-fdiagnostics-show-category=id",
+					"-fdiagnostics-parseable-fixits",
+					"-fpascal-strings",
+					"-fblocks",
+					"-fvisibility=hidden",
+					"-MMD",
+					"-fno-exceptions",
+					"-Wno-ambiguous-macro",
+					"-Wall",
+					"-Werror=return-type",
+					"-DPTRCALL_ENABLED",
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+					"-fcxx-modules",
+					"-gdwarf-2",
+					"-O0",
+					"-DDEBUG_MEMORY_ALLOC",
+					"-DDISABLE_FORCED_INLINE",
+					"-D_DEBUG",
+					"-DDEBUG=1",
+					"-DDEBUG_ENABLED",
+					"-DVERSION_4_0",
+					"-DIOS_ENABLED",
+					"-DNEED_LONG_INT",
+					"-DLIBYUV_DISABLE_NEON",
+					"-DIPHONE_ENABLED",
+					"-DUNIX_ENABLED",
+					"-DCOREAUDIO_ENABLED",
+					"-DAPPLE_EMBEDDED_ENABLED",
+					"-isystem",
+					"$(GODOT_DIR)",
+					"-isystem",
+					"$(GODOT_DIR)/drivers/apple_embedded",
+					"-isystem",
+					"$(GODOT_DIR)/platform/ios",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-undefined",
+					dynamic_lookup,
+					"-Wl,-dead_strip",
+					"$(GODOT_DIR)/bin/libgodot.ios.template_debug.$(CURRENT_ARCH).simulator.a",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.godotengine.plugin.plugin-template-unit-tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0721C6A62F82629000A9BA75 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UC9RM2H3ML;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				GODOT_DIR = "$(SRCROOT)/godot";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(CONFIGURATION_TEMP_DIR)/plugin_template_plugin.build/DerivedSources",
+					"$(SRCROOT)/test/fixtures",
+					"$(SRCROOT)/src",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(GODOT_DIR)/bin",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				OTHER_CFLAGS = (
+					"-fmodules",
+					"-fobjc-arc",
+					"-fmessage-length=0",
+					"-fno-strict-aliasing",
+					"-fdiagnostics-print-source-range-info",
+					"-fdiagnostics-show-category=id",
+					"-fdiagnostics-parseable-fixits",
+					"-fpascal-strings",
+					"-fblocks",
+					"-fvisibility=hidden",
+					"-MMD",
+					"-fno-exceptions",
+					"-Wno-ambiguous-macro",
+					"-Wall",
+					"-Werror=return-type",
+					"-DPTRCALL_ENABLED",
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+					"-fcxx-modules",
+					"-O2",
+					"-ftree-vectorize",
+					"-DNDEBUG",
+					"-DNS_BLOCK_ASSERTIONS=1",
+					"-DVERSION_4_0",
+					"-DIOS_ENABLED",
+					"-DNEED_LONG_INT",
+					"-DLIBYUV_DISABLE_NEON",
+					"-DIPHONE_ENABLED",
+					"-DUNIX_ENABLED",
+					"-DCOREAUDIO_ENABLED",
+					"-DAPPLE_EMBEDDED_ENABLED",
+					"-isystem",
+					"$(GODOT_DIR)",
+					"-isystem",
+					"$(GODOT_DIR)/drivers/apple_embedded",
+					"-isystem",
+					"$(GODOT_DIR)/platform/ios",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-undefined",
+					dynamic_lookup,
+					"-Wl,-dead_strip",
+					"$(GODOT_DIR)/bin/libgodot.ios.template_debug.$(CURRENT_ARCH).simulator.a",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.godotengine.plugin.plugin-template-unit-tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		90CAAA9B24E71FF10013969F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEFINES_MODULE = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		90CAAA9C24E71FF10013969F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEFINES_MODULE = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		90CAAA9E24E71FF10013969F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEFINES_MODULE = YES;
+				ENABLE_MODULE_VERIFIER = YES;
+				GODOT_DIR = "$(SRCROOT)/godot";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/src",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(GODOT_DIR)/bin",
+				);
+				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++17";
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_CFLAGS = (
+					"-g",
+					"-DDEBUG",
+					"-DDEBUG_ENABLED",
+					"-DDEBUG_MEMORY_ALLOC",
+					"-DDISABLE_FORCED_INLINE",
+					"-DTYPED_METHOD_BIND",
+					"-fmodules",
+					"-fobjc-arc",
+					"-fmessage-length=0",
+					"-fno-strict-aliasing",
+					"-fdiagnostics-print-source-range-info",
+					"-fdiagnostics-show-category=id",
+					"-fdiagnostics-parseable-fixits",
+					"-fpascal-strings",
+					"-fblocks",
+					"-fvisibility=hidden",
+					"-MMD",
+					"-fno-exceptions",
+					"-Wno-ambiguous-macro",
+					"-Wall",
+					"-Werror=return-type",
+					"-DPTRCALL_ENABLED",
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+					"-fcxx-modules",
+					"-gdwarf-2",
+					"-O0",
+					"-DDEBUG_MEMORY_ALLOC",
+					"-DDISABLE_FORCED_INLINE",
+					"-D_DEBUG",
+					"-DDEBUG=1",
+					"-DDEBUG_ENABLED",
+					"-DVERSION_4_0",
+					"-DIOS_ENABLED",
+					"-DNEED_LONG_INT",
+					"-DLIBYUV_DISABLE_NEON",
+					"-DIPHONE_ENABLED",
+					"-DUNIX_ENABLED",
+					"-DCOREAUDIO_ENABLED",
+					"-DAPPLE_EMBEDDED_ENABLED",
+					"-isystem",
+					"$(GODOT_DIR)",
+					"-isystem",
+					"$(GODOT_DIR)/drivers/apple_embedded",
+					"-isystem",
+					"$(GODOT_DIR)/platform/ios",
+				);
+				OTHER_LDFLAGS = "$(inherited)";
+				PRODUCT_MODULE_NAME = plugin_template_plugin;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "src/main/plugin_template_plugin-Bridging-Header.h";
+				SWIFT_OBJC_INTERFACE_HEADER_NAME = "plugin_template_plugin-Swift.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		90CAAA9F24E71FF10013969F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEFINES_MODULE = YES;
+				ENABLE_MODULE_VERIFIER = YES;
+				GODOT_DIR = "$(SRCROOT)/godot";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/src",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(GODOT_DIR)/bin",
+				);
+				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++17";
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_CFLAGS = (
+					"-fmodules",
+					"-fobjc-arc",
+					"-fmessage-length=0",
+					"-fno-strict-aliasing",
+					"-fdiagnostics-print-source-range-info",
+					"-fdiagnostics-show-category=id",
+					"-fdiagnostics-parseable-fixits",
+					"-fpascal-strings",
+					"-fblocks",
+					"-fvisibility=hidden",
+					"-MMD",
+					"-fno-exceptions",
+					"-Wno-ambiguous-macro",
+					"-Wall",
+					"-Werror=return-type",
+					"-DPTRCALL_ENABLED",
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+					"-fcxx-modules",
+					"-O2",
+					"-ftree-vectorize",
+					"-DNDEBUG",
+					"-DNS_BLOCK_ASSERTIONS=1",
+					"-DVERSION_4_0",
+					"-DIOS_ENABLED",
+					"-DNEED_LONG_INT",
+					"-DLIBYUV_DISABLE_NEON",
+					"-DIPHONE_ENABLED",
+					"-DUNIX_ENABLED",
+					"-DCOREAUDIO_ENABLED",
+					"-DAPPLE_EMBEDDED_ENABLED",
+					"-isystem",
+					"$(GODOT_DIR)",
+					"-isystem",
+					"$(GODOT_DIR)/drivers/apple_embedded",
+					"-isystem",
+					"$(GODOT_DIR)/platform/ios",
+				);
+				OTHER_LDFLAGS = "$(inherited)";
+				PRODUCT_MODULE_NAME = plugin_template_plugin;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "src/main/plugin_template_plugin-Bridging-Header.h";
+				SWIFT_OBJC_INTERFACE_HEADER_NAME = "plugin_template_plugin-Swift.h";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0721C6A72F82629000A9BA75 /* Build configuration list for PBXNativeTarget "plugin_template_plugin_tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0721C6A52F82629000A9BA75 /* Debug */,
+				0721C6A62F82629000A9BA75 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		90CAAA8F24E71FF10013969F /* Build configuration list for PBXProject "plugin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90CAAA9B24E71FF10013969F /* Debug */,
+				90CAAA9C24E71FF10013969F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		90CAAA9D24E71FF10013969F /* Build configuration list for PBXNativeTarget "plugin_template_plugin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90CAAA9E24E71FF10013969F /* Debug */,
+				90CAAA9F24E71FF10013969F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 90CAAA8C24E71FF10013969F /* Project object */;
+}
