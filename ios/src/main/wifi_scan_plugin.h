@@ -1,16 +1,16 @@
 //
-// © 2026-present https://github.com/<<GitHubUsername>>
+// © 2026-present https://github.com/MAsif786
 //
 
-#ifndef plugin_template_plugin_h
-#define plugin_template_plugin_h
+#ifndef wifi_scan_plugin_h
+#define wifi_scan_plugin_h
 
 #import <Foundation/Foundation.h>
 
 #include "core/object/class_db.h"
 #include "core/object/object.h"
 
-@class PluginTemplate;
+@class WifiScan;
 
 extern const String TEMPLATE_READY_SIGNAL;
 // TODO: Declare all signals
@@ -21,20 +21,20 @@ extern const String TEMPLATE_READY_SIGNAL;
 //   Object-derived instance to another.
 // - The memdelete_notnull() macro was removed. memdelete() now ignores nullptr,
 //   so guard with a plain null check or call memdelete() directly.
-class PluginTemplatePlugin : public Object {
-	GDCLASS(PluginTemplatePlugin, Object);
+class WifiScanPlugin : public Object {
+	GDCLASS(WifiScanPlugin, Object);
 
 private:
-	static PluginTemplatePlugin *instance; // Singleton instance
+	static WifiScanPlugin *instance; // Singleton instance
 
 	static void _bind_methods();
 
 public:
-	Array get_plugin_template();
+	Array get_results();
 	// TODO: Declare all methods
 
-	PluginTemplatePlugin();
-	~PluginTemplatePlugin();
+	WifiScanPlugin();
+	~WifiScanPlugin();
 };
 
-#endif /* plugin_template_plugin_h */
+#endif /* wifi_scan_plugin_h */

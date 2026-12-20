@@ -1,10 +1,10 @@
 //
-// © 2026-present https://github.com/<<GitHubUsername>>
+// © 2026-present https://github.com/MAsif786
 //
 
-#import "PluginTemplateTestFixtures.h"
+#import "WifiScanTestFixtures.h"
 
-@implementation PluginTemplateTestFixtures
+@implementation WifiScanTestFixtures
 
 // -- Generic helpers ---------------------------------------------------------
 

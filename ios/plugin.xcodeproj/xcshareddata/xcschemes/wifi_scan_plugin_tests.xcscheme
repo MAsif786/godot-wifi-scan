@@ -15,8 +15,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "0721C69D2F82629000A9BA75"
-               BuildableName = "plugin_template_plugin_tests.xctest"
-               BlueprintName = "plugin_template_plugin_tests"
+               BuildableName = "wifi_scan_plugin_tests.xctest"
+               BlueprintName = "wifi_scan_plugin_tests"
                ReferencedContainer = "container:plugin.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -35,8 +35,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "0721C69D2F82629000A9BA75"
-               BuildableName = "plugin_template_plugin_tests.xctest"
-               BlueprintName = "plugin_template_plugin_tests"
+               BuildableName = "wifi_scan_plugin_tests.xctest"
+               BlueprintName = "wifi_scan_plugin_tests"
                ReferencedContainer = "container:plugin.xcodeproj">
             </BuildableReference>
          </TestableReference>

@@ -1,5 +1,5 @@
 //
-// © 2026-present https://github.com/<<GitHubUsername>>
+// © 2026-present https://github.com/MAsif786
 //
 
 #pragma once
@@ -11,7 +11,7 @@
 /// Factory methods that construct Godot Dictionary / Array values so every
 /// unit-test file shares one canonical source of test data instead of
 /// duplicating boilerplate.
-@interface PluginTemplateTestFixtures : NSObject
+@interface WifiScanTestFixtures : NSObject
 
 // -- Generic helpers ---------------------------------------------------------
 

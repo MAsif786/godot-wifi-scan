@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2026-present https://github.com/<<GitHubUsername>>
+# Copyright (c) 2026-present https://github.com/MAsif786
 #
 # android/config/consumer-rules.pro - R8/ProGuard rules shipped inside the plugin AAR.
 #

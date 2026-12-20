@@ -1,103 +1,40 @@
 <div align="center">
 
-![](https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/demo/assets/plugin-template-android.png) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ![](https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/demo/assets/plugin-template-ios.png)
+![](../demo/assets/wifi-scan-android.png)
 
 </div>
 
 <div align="center">
-	<a href="https://github.com/godot-mobile-plugins/godot-plugin-template"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-plugin-template?label=Stars&style=plastic" height="40"/></a>
-	<img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-plugin-template?label=Latest%20Release&style=plastic" height="40"/>
-	<img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-plugin-template/latest/total?label=Downloads&style=plastic" height="40"/>
-	<img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-plugin-template/total?label=Total%20Downloads&style=plastic" height="40"/>
+	<a href="https://github.com/MAsif786/godot-wifi-scan"><img src="https://img.shields.io/github/stars/MAsif786/godot-wifi-scan?label=Stars&style=plastic" height="40"/></a>
+	<img src="https://img.shields.io/github/v/release/MAsif786/godot-wifi-scan?label=Latest%20Release&style=plastic" height="40"/>
 </div>
 
 <br>
 
-<table>
-	<tr>
-		<td width="99999" align="center">Development of this project is entirely funded by the community. <b><a href="https://github.com/sponsors/cengiz-pz">Consider donating to support!</a></b></td>
-	</tr>
-</table>
 
-<br>
+# <img src="../addon/src/main/icon.png" width="24"> Godot Wifi Scan Plugin
 
-<!--TO-BE-DELETED-AFTER-INIT-BEGIN-->
-</br>
+A Godot plugin that lists the Wi-Fi networks around the device on **Android**, as anonymous records: signal strength, frequency and whether the network is open. It never connects to anything, and **network names never reach the game**.
 
----
-# <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Template Initialization
----
-
-**Run the `init.sh` script in order to initialize the repository.**
-
-</br></br>
-
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> How To Run `init.sh`
-
-**Use the `-n` option to rename plugin:**
-
-```
-$ godot-plugin-template > ./script/init.sh -n NameOfYourPlugin
-```
-or optionally specify the name of the plugin author and author's GitHub username:
-```
-$ godot-plugin-template > ./script/init.sh -n NameOfYourPlugin -a "Author Name" -g "github-username"
-```
-
-</br>
-
-**Example:**
-
-```
-$ godot-plugin-template > ./script/init.sh -n GameBooster
-```
-or:
-```
-$ godot-plugin-template > ./script/init.sh -n GameBooster -a "Maria Wang" -g "mariawang"
-```
-
-</br></br>
-
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> Dry Run `init.sh`
-
-**Use the `-d` option to dry-run `init.sh`:**
-
-```
-$ godot-plugin-template > ./script/init.sh -n NameOfYourPlugin -d
-```
-or:
-```
-$ godot-plugin-template > ./script/init.sh -n NameOfYourPlugin -a "Author Name" -g "github-username" -d
-```
-
-**The dry-run will show what would be done without making changes.**
-
----
----
-
-</br></br></br></br></br></br></br></br></br></br>
-<!--TO-BE-DELETED-AFTER-INIT-END-->
-
-# <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Godot Plugin Template Plugin
-
-A Godot plugin that provides a unified GDScript interface for getting information on plugin templates on **Android** and **iOS**.
+> **Version 0.1: Android only.** iOS does not let ordinary apps scan for nearby networks, so there is no iOS side.
 
 **Key Features:**
-- Get information about all available plugin templates
-- Know when a template is ready
-- ...
+- Nearby networks with signal strength (dBm), channel frequency (MHz) and open or secured
+- Anonymous by design: each network is a short hash of its hardware address; names (SSIDs) never leave the Java side
+- Handles Android's location permission and its scan throttling
+- Nothing is stored or sent anywhere
+
+**How it differs from other plugins:** [Connection State](https://github.com/godot-mobile-plugins/godot-connection-state) reports the connections the device already has (type, active, metered) and needs no location permission. This plugin looks around instead, which is why it needs one. The desktop plugin WifiGD scans on Windows and Linux only.
 
 <br>
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> Table of Contents
+## <img src="../addon/src/main/icon.png" width="20"> Table of Contents
 - [Installation](#installation)
 - [Usage](#usage)
 - [Signals](#signals)
 - [Methods](#methods)
-- [Classes](#classes)
+- [Things to know](#things-to-know)
 - [Platform-Specific Notes](#platform-specific-notes)
-- [Links](#links)
-- [All Plugins](#all-plugins)
 - [Credits](#credits)
 - [Contributing](#contributing)
 
@@ -105,165 +42,104 @@ A Godot plugin that provides a unified GDScript interface for getting informatio
 
 <a name="installation"></a>
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> Installation
+## <img src="../addon/src/main/icon.png" width="20"> Installation
 _Before installing this plugin, make sure to uninstall any previous versions of the same plugin._
 
-_If installing both Android and iOS versions of the plugin in the same project, then make sure that both versions use the same addon interface version._
-
-There are 2 ways to install the `PluginTemplate` plugin into your project:
-- Through the Godot Editor's AssetLib
-- Manually by downloading archives from Github
-
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="18"> Installing via AssetLib
 Steps:
-- search for and select the `PluginTemplate` plugin in Godot Editor
-- click `Download` button
-- on the installation dialog...
-	- keep `Change Install Folder` setting pointing to your project's root directory
-	- keep `Ignore asset root` checkbox checked
-	- click `Install` button
-- enable the plugin via the `Plugins` tab of `Project->Project Settings...` menu, in the Godot Editor
+- download the release archive from [Releases](https://github.com/MAsif786/godot-wifi-scan/releases)
+- unzip it
+- copy the contents to your Godot project's root directory
+- enable the plugin via the `Plugins` tab of `Project->Project Settings...`, in the Godot Editor
 
-#### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="16"> Installing both Android and iOS versions of the plugin in the same project
-When installing via AssetLib, the installer may display a warning that states "_[x number of]_ files conflict with your project and won't be installed." You can ignore this warning since both versions use the same addon code.
-
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="18"> Installing manually
-Steps:
-- download release archive from Github
-- unzip the release archive
-- copy to your Godot project's root directory
-- enable the plugin via the `Plugins` tab of `Project->Project Settings...` menu, in the Godot Editor
+The plugin adds these Android permissions to your export: `ACCESS_FINE_LOCATION`, `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE`.
 
 <a name="usage"></a>
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> Usage
-Add `PluginTemplate` node to your main scene or an autoload global scene.
+## <img src="../addon/src/main/icon.png" width="20"> Usage
+Add a `WifiScan` node to your main scene or an autoload.
 
-- use the `PluginTemplate` node's `get_plugin_template()` method to get information on all available plugin templates
-- connect `PluginTemplate` node signals
-	- `template_ready(a_template: PluginTemplateInfo)`
-	- ...
-
-Example usage:
 ```
-@onready var plugin_template := $PluginTemplate
+@onready var wifi: WifiScan = $WifiScan
 
-func _ready():
-	plugin_template.template_ready.connect(_on_template_ready)
+func _ready() -> void:
+	wifi.permission_result.connect(_on_permission)
+	if wifi.has_permission():
+		_scan()
+	else:
+		wifi.request_permission()
 
-	var templates: Array[PluginTemplateInfo] = plugin_template.get_plugin_template()
-	for template in templates:
-		print("Template description: %s" % [template.get_description()])
+func _on_permission(granted: bool) -> void:
+	if granted:
+		_scan()
 
-func _on_template_ready(template: PluginTemplateInfo):
-	print("Template ready:", template.get_description())
+func _scan() -> void:
+	wifi.scan()
+	await get_tree().create_timer(3.0).timeout
+	for network in wifi.get_results():
+		print(network)   # { "id": "a1b2c3d4", "dbm": -61, "mhz": 2437, "open": false }
 ```
 
 <a name="signals"></a>
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> Signals
-- register listeners to the following signals of the `PluginTemplate` node:
-	- `template_ready(a_template: PluginTemplateInfo)`
-	- ...
+## <img src="../addon/src/main/icon.png" width="20"> Signals
+- `permission_result(granted: bool)`: the answer to `request_permission()`
 
 <a name="methods"></a>
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> Methods
-- `get_plugin_template() -> Array[PluginTemplateInfo]` - returns an array of `PluginTemplateInfo` objects
+## <img src="../addon/src/main/icon.png" width="20"> Methods
+- `is_available() -> bool`: the device has a Wi-Fi service
+- `has_permission() -> bool`: the location permission is granted
+- `request_permission()`: shows Android's location prompt; the answer arrives as `permission_result`
+- `scan() -> bool`: asks Android for a fresh scan; `false` when throttled or not allowed
+- `get_results() -> Array`: the latest results, strongest first; empty without the permission or the native plugin
 
-<a name="classes"></a>
+| Key | Meaning |
+|---|---|
+| `id` | 8 hex characters: the start of a SHA-256 hash of the network's hardware address. Stable for a given network, not reversible to a name |
+| `dbm` | signal strength in dBm (about -30 very strong, -90 barely there) |
+| `mhz` | channel frequency (about 2400 to 2500 for 2.4 GHz, 5000 and up for 5 GHz) |
+| `open` | `true` when the network advertises no WPA, WEP or WPA3 security |
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> Classes
+<a name="things-to-know"></a>
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="16"> PluginTemplateInfo
-- Encapsulates plugin template information.
-- Properties:
-	- `description`: description of the template
-	- `other`: ...
-	- ...
+## <img src="../addon/src/main/icon.png" width="20"> Things to know
+- **The phone's Location switch must be on.** With it off, the list is empty even when the permission is granted. Tell your players, or check the result and explain.
+- **The one-time permission expires when the app closes**, so the prompt comes back each session unless the player picks "While using the app".
+- **Android throttles foreground scans** to about four every two minutes. A throttled `scan()` returns `false` and `get_results()` keeps returning the previous results.
+- Scanning uses `WifiManager.startScan()`, which Android has deprecated. It works on current devices, but a callback-based scan may replace it later.
+- Targets Godot 4.8. Tested on one Samsung phone (Android 16): 14 networks listed with the permission and Location switch on. Not yet tested: other phones, `NEARBY_WIFI_DEVICES` (Android 13 and later) as an alternative to the location permission, battery cost over a long run.
+- **Privacy:** results identify networks only by a short hash, so they cannot give away a household's network name. Do not add code that logs or stores names.
 
 <a name="platform-specific-notes"></a>
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> Platform-Specific Notes
+## <img src="../addon/src/main/icon.png" width="20"> Platform-Specific Notes
 
 ### Android
-- Download Android export template and enable gradle build from export settings
+- Download the Android export template and enable gradle build from export settings
 - **Troubleshooting:**
 - Logs: `adb logcat | grep 'godot'` (Linux), `adb.exe logcat | select-string "godot"` (Windows)
 - You may find the following resources helpful:
 	- https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_android.html
+	- https://developer.android.com/develop/connectivity/wifi/wifi-scan
 	- https://developer.android.com/tools/adb
-	- https://developer.android.com/studio/debug
-	- https://developer.android.com/courses
 
 ### iOS
-- Follow instructions on [Exporting for iOS](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_ios.html)
-- View XCode logs while running the game for troubleshooting.
-- See [Godot iOS Export Troubleshooting](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_ios.html#troubleshooting).
-
-<br>
-
-<a name="links"></a>
-
-# <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Links
-
-- [AssetLib Entry Android](https://godotengine.org/asset-library/asset/9999)
-- [AssetLib Entry iOS](https://godotengine.org/asset-library/asset/8888)
-
-<br>
-
-<a name="all-plugins"></a>
-
-# <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> All Plugins
-
-| ✦ | Plugin | Android | iOS | Latest Release | Downloads | Stars |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/godot-sdk-integrations/godot-admob/main/addon/src/main/icon.png" width="20"> | [Admob](https://github.com/godot-sdk-integrations/godot-admob) | ✅ | ✅ | <a href="https://github.com/godot-sdk-integrations/godot-admob/releases"><img src="https://img.shields.io/github/release-date/godot-sdk-integrations/godot-admob?label=%20" /><img src="https://img.shields.io/github/v/release/godot-sdk-integrations/godot-admob?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-sdk-integrations/godot-admob/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-sdk-integrations/godot-admob/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-sdk-integrations/godot-admob/stargazers"><img src="https://img.shields.io/github/stars/godot-sdk-integrations/godot-admob?style=plastic&label=%20" /></a> |
-| <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-connection-state/main/addon/src/main/icon.png" width="20"> | [Connection State](https://github.com/godot-mobile-plugins/godot-connection-state) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-connection-state/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-connection-state?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-connection-state?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-connection-state/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-connection-state/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-connection-state/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-connection-state?style=plastic&label=%20" /></a> |
-| <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-deeplink/main/addon/src/main/icon.png" width="20"> | [Deeplink](https://github.com/godot-mobile-plugins/godot-deeplink) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-deeplink/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-deeplink?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-deeplink?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-deeplink/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-deeplink/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-deeplink/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-deeplink?style=plastic&label=%20" /></a> |
-| <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-firebase/main/addon/src/main/icon.png" width="20"> | [Firebase](https://github.com/godot-mobile-plugins/godot-firebase) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-firebase/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-firebase?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-firebase?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-firebase/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-firebase/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-firebase/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-firebase?style=plastic&label=%20" /></a> |
-| <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-inapp-review/main/addon/src/main/icon.png" width="20"> | [In-App Review](https://github.com/godot-mobile-plugins/godot-inapp-review) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-inapp-review/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-inapp-review?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-inapp-review?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-inapp-review/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-inapp-review/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-inapp-review/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-inapp-review?style=plastic&label=%20" /></a> |
-| <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-native-camera/main/addon/src/main/icon.png" width="20"> | [Native Camera](https://github.com/godot-mobile-plugins/godot-native-camera) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-native-camera/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-native-camera?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-native-camera?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-native-camera/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-native-camera/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-native-camera/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-native-camera?style=plastic&label=%20" /></a> |
-| <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-notification-scheduler/main/addon/src/main/icon.png" width="20"> | [Notification Scheduler](https://github.com/godot-mobile-plugins/godot-notification-scheduler) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-notification-scheduler/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-notification-scheduler?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-notification-scheduler?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-notification-scheduler/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-notification-scheduler/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-notification-scheduler/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-notification-scheduler?style=plastic&label=%20" /></a> |
-| <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-oauth2/main/addon/src/main/icon.png" width="20"> | [OAuth 2.0](https://github.com/godot-mobile-plugins/godot-oauth2) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-oauth2/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-oauth2?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-oauth2?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-oauth2/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-oauth2/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-oauth2/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-oauth2?style=plastic&label=%20" /></a> |
-| <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-qr/main/addon/src/main/icon.png" width="20"> | [QR](https://github.com/godot-mobile-plugins/godot-qr) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-qr/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-qr?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-qr?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-qr/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-qr/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-qr/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-qr?style=plastic&label=%20" /></a> |
-| <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-share/main/addon/src/main/icon.png" width="20"> | [Share](https://github.com/godot-mobile-plugins/godot-share) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-share/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-share?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-share?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-share/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-share/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-share/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-share?style=plastic&label=%20" /></a> |
-| <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-vision/main/addon/src/main/icon.png" width="20"> | [Vision](https://github.com/godot-mobile-plugins/godot-vision) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-vision/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-vision?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-vision?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-vision/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-vision/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-vision/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-vision?style=plastic&label=%20" /></a> |
-| <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> | [Plugin Template](https://github.com/godot-mobile-plugins/godot-plugin-template) | ✅ | ✅ | - <!-- <a href="https://github.com/godot-mobile-plugins/godot-plugin-template/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-plugin-template?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-plugin-template?label=%20" hspace="4" /></a> --> | - <!-- <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-plugin-template/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-plugin-template/total?label=total" hspace="4" /></a> --> | <a href="https://github.com/godot-mobile-plugins/godot-plugin-template/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-plugin-template?style=plastic&label=%20" /></a> |
+- Not supported: iOS does not let ordinary apps scan for nearby networks.
 
 <br>
 
 <a name="credits"></a>
 
-# <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Credits
+# <img src="../addon/src/main/icon.png" width="24"> Credits
 
-Developed by [<<AuthorName>>](https://github.com/<<GitHubUsername>>)
+Developed by [MAsif786](https://github.com/MAsif786)
 
-Original repository: [Godot Plugin Template Plugin](https://github.com/godot-mobile-plugins/godot-plugin-template)
+Built from the [Godot Mobile Plugins](https://github.com/godot-mobile-plugins) plugin template.
 
 <br>
 
 <a name="contributing"></a>
 
-# <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Contributing
+# <img src="../addon/src/main/icon.png" width="24"> Contributing
 
-Contributions are welcome. Please see the [contributing guide](https://github.com/godot-mobile-plugins/godot-plugin-template?tab=contributing-ov-file) in the repository for details.
-
-<br>
-
-# 💖 Support the Project
-
-If this plugin has helped you, consider supporting its development! Every bit of support helps keep the plugin updated and bug-free.
-
-| ✦ | Ways to Help | How to do it |
-| :--- | :--- | :--- |
-|✨⭐| **Spread the Word** | [Star this repo](https://github.com/godot-mobile-plugins/godot-plugin-template/stargazers) to help others find it. |
-|💡✨| **Give Feedback** | [Open an issue](https://github.com/godot-mobile-plugins/godot-plugin-template/issues) or [suggest a feature](https://github.com/godot-mobile-plugins/godot-plugin-template/issues/new). |
-|🧩| **Contribute** | [Submit a PR](https://github.com/godot-mobile-plugins/godot-plugin-template?tab=contributing-ov-file) to help improve the codebase. |
-|❤️| **Buy a Coffee** | Support the maintainers on GitHub Sponsors or other platforms. |
-
-<br>
-
-## ⭐ Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=godot-mobile-plugins/godot-plugin-template&type=date&theme=dark&legend=top-left)](https://www.star-history.com/?repos=godot-mobile-plugins%2Fgodot-plugin-template&type=date&theme=dark&legend=top-left)
+Contributions are welcome. Please see the [contributing guide](https://github.com/MAsif786/godot-wifi-scan?tab=contributing-ov-file) in the repository for details.

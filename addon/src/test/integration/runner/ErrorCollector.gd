@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2026-present https://github.com/<<GitHubUsername>>
+# Copyright (c) 2026-present https://github.com/MAsif786
 #
 
 # Captures every engine error and warning (push_error, push_warning, script errors) while the

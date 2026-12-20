@@ -1,21 +1,21 @@
 //
-// © 2026-present https://github.com/<<GitHubUsername>>
+// © 2026-present https://github.com/MAsif786
 //
 
-@testable import plugin_template_plugin
+@testable import wifi_scan_plugin
 import XCTest
 
-// MARK: - PluginTemplate Swift Class Tests
+// MARK: - WifiScan Swift Class Tests
 
-final class PluginTemplateTests: XCTestCase {
+final class WifiScanTests: XCTestCase {
 
 	// MARK: - Lifecycle
 
-	var sut: PluginTemplate!
+	var sut: WifiScan!
 
 	override func setUp() {
 		super.setUp()
-		sut = PluginTemplate()
+		sut = WifiScan()
 	}
 
 	override func tearDown() {
@@ -26,7 +26,7 @@ final class PluginTemplateTests: XCTestCase {
 	// MARK: - Initialization
 
 	func test_init_sut_isNotNil() {
-		XCTAssertNotNil(sut, "PluginTemplate instance should be created successfully")
+		XCTAssertNotNil(sut, "WifiScan instance should be created successfully")
 	}
 
 	func test_init_onThisHappened_isNil() {
@@ -37,10 +37,10 @@ final class PluginTemplateTests: XCTestCase {
 	}
 
 	func test_init_multipleInstances_areIndependent() {
-		let second = PluginTemplate()
+		let second = WifiScan()
 		XCTAssertFalse(
 			sut === second,
-			"Each call to init should produce a distinct PluginTemplate instance"
+			"Each call to init should produce a distinct WifiScan instance"
 		)
 	}
 
@@ -48,7 +48,7 @@ final class PluginTemplateTests: XCTestCase {
 
 	func test_isActiveKey_value() {
 		XCTAssertEqual(
-			PluginTemplate.isActiveKey,
+			WifiScan.isActiveKey,
 			"is_active",
 			"isActiveKey must match the Godot-side dictionary key exactly"
 		)
@@ -56,7 +56,7 @@ final class PluginTemplateTests: XCTestCase {
 
 	func test_isActiveKey_isNotEmpty() {
 		XCTAssertFalse(
-			PluginTemplate.isActiveKey.isEmpty,
+			WifiScan.isActiveKey.isEmpty,
 			"isActiveKey must not be an empty string"
 		)
 	}
@@ -146,15 +146,15 @@ final class PluginTemplateTests: XCTestCase {
 	// MARK: - Objective-C Interoperability
 
 	func test_isNSObject_subclass() {
-		XCTAssertTrue(sut is NSObject, "PluginTemplate must inherit from NSObject for ObjC bridging")
+		XCTAssertTrue(sut is NSObject, "WifiScan must inherit from NSObject for ObjC bridging")
 	}
 
 	func test_isActiveKey_isObjCAccessible() {
 		// Verify the key survives an NSString round-trip (Obj-C bridge requirement)
-		let nsKey = PluginTemplate.isActiveKey as NSString
+		let nsKey = WifiScan.isActiveKey as NSString
 		XCTAssertEqual(
 			nsKey as String,
-			PluginTemplate.isActiveKey,
+			WifiScan.isActiveKey,
 			"isActiveKey must be losslessly bridgeable to NSString"
 		)
 	}
@@ -176,12 +176,12 @@ final class PluginTemplateTests: XCTestCase {
 	}
 }
 
-// MARK: - PluginTemplate Concurrency Tests
+// MARK: - WifiScan Concurrency Tests
 
-final class PluginTemplateConcurrencyTests: XCTestCase {
+final class WifiScanConcurrencyTests: XCTestCase {
 
 	func test_onThisHappened_calledOnMainThread() {
-		let sut = PluginTemplate()
+		let sut = WifiScan()
 		let expectation = expectation(description: "Callback fires on main thread")
 
 		sut.onThisHappened = { _ in
@@ -197,8 +197,8 @@ final class PluginTemplateConcurrencyTests: XCTestCase {
 	}
 
 	func test_multipleInstances_doNotShareCallbackState() {
-		let first = PluginTemplate()
-		let second = PluginTemplate()
+		let first = WifiScan()
+		let second = WifiScan()
 		var firstFired = false
 		var secondFired = false
 

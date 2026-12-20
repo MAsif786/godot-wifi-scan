@@ -1,13 +1,13 @@
-![Android CI](https://github.com/godot-mobile-plugins/godot-plugin-template/actions/workflows/android-ci.yml/badge.svg)
-![iOS CI](https://github.com/godot-mobile-plugins/godot-plugin-template/actions/workflows/ios-ci.yml/badge.svg)
+![Android CI](https://github.com/MAsif786/godot-wifi-scan/actions/workflows/android-ci.yml/badge.svg)
+![iOS CI](https://github.com/MAsif786/godot-wifi-scan/actions/workflows/ios-ci.yml/badge.svg)
 
-# <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="28"> Contributing
+# <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="28"> Contributing
 
-Thank you for your interest in contributing to the Godot PluginTemplate Plugin! This guide will help you understand the project structure, build processes, and development workflows.
+Thank you for your interest in contributing to the Godot WifiScan Plugin! This guide will help you understand the project structure, build processes, and development workflows.
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Table of Contents
+## <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="24"> Table of Contents
 
 - [Project Structure](#-project-structure)
 - [Build System Architecture](#-build-system-architecture)
@@ -24,7 +24,7 @@ Thank you for your interest in contributing to the Godot PluginTemplate Plugin! 
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Project structure
+## <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="24"> Project structure
 
 ```text
 .
@@ -140,7 +140,7 @@ Thank you for your interest in contributing to the Godot PluginTemplate Plugin! 
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Build System Architecture
+## <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="24"> Build System Architecture
 
 The build system is centred on a **convention plugin** living in `common/build-logic/`. This is an [included build](https://docs.gradle.org/current/userguide/composite_builds.html) whose compiled output is available on the classpath of every module build script that declares `plugins { id("base-conventions") }`.
 
@@ -220,7 +220,7 @@ const SPM_DEPENDENCIES: Array = [ {&"url": "https://github.com/owner/repo", &"ve
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Prerequisites
+## <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="24"> Prerequisites
 
 ### General Requirements
 - **Git** - For version control
@@ -296,7 +296,7 @@ gem list xcodeproj
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Configuration
+## <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="24"> Configuration
 
 The build files are static and shared across all GMP plugins. Any plugin-specific build customization is handled through the following configuration files:
 
@@ -332,7 +332,7 @@ The build files are static and shared across all GMP plugins. Any plugin-specifi
         └-- spm_test_dependencies.json     # Optional: SPM dependency configuration (test target only)
 ```
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> Common Configuration
+### <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="20"> Common Configuration
 
 The `common/config/plugin.properties` file contains core plugin settings:
 
@@ -385,7 +385,7 @@ Every plugin ships the GMP Menu editor plugin in `addons/GMPShared/menu/`. It is
 
 To update the menu, change `gmpMenuVersion` in `common/config/build.properties`. Downloaded archives are cached in `addon/gmp-menu/`; delete an archive to download it again. When the plugin is enabled in the editor, it also enables the GMP Menu.
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> Build Customization
+### <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="20"> Build Customization
 
 Plugin-specific build customizations can be configured in the following files.
 
@@ -431,7 +431,7 @@ Plugin-specific build customizations can be configured in the following files.
 
 Each `extra.*` key sets a Gradle extra property on the corresponding module's project. Each `gradle.*` key applies the named Gradle script file to that module via `project.apply(from = …)`. Extra scripts are resolved relative to the repository root.
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> Local Configuration
+### <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="20"> Local Configuration
 
 Create `common/local.properties` to configure machine-specific paths. This file is gitignored and must be created locally.
 
@@ -492,7 +492,7 @@ gmp.menu.dir=/path/to/your/shared/gmp-menu
 
 **Note:** The Godot headers directory must contain a `GODOT_VERSION` file whose content matches the `godotVersion` property in `common/config/godot.properties`. The `downloadGodotHeaders` Gradle task creates this file automatically when it downloads the headers. If the directory already exists but contains a different version, the build will fail with a clear error message - run `./script/build_ios.sh -gG` to remove the old directory and re-download the correct version.
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> iOS Configuration
+### <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="20"> iOS Configuration
 
 The `ios/config/ios.properties` file contains iOS-specific settings:
 
@@ -577,14 +577,14 @@ If a package is needed only by the XCTest target (e.g. a mocking or test-asserti
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Development Workflow
+## <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="24"> Development Workflow
 
 ### Initial Setup
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/godot-mobile-plugins/godot-plugin-template.git
-   cd godot-plugin-template
+   git clone https://github.com/MAsif786/godot-wifi-scan.git
+   cd godot-wifi-scan
    ```
 
 2. **Configure Android SDK:**
@@ -632,7 +632,7 @@ If a package is needed only by the XCTest target (e.g. a mocking or test-asserti
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Building
+## <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="24"> Building
 
 There are three main build scripts located in the `script` directory.
 
@@ -640,7 +640,7 @@ There are three main build scripts located in the `script` directory.
 - `build_android.sh` - build script for Android platform
 - `build_ios.sh` - build script for iOS platform
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> Cross-Platform Builds
+### <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="20"> Cross-Platform Builds
 
 Cross-platform builds with the `build.sh` script.
 
@@ -669,11 +669,11 @@ Cross-platform builds with the `build.sh` script.
 - **Debug AAR:** `android/build/outputs/aar/*-debug.aar`
 - **Release AAR:** `android/build/outputs/aar/*-release.aar`
 - **Built plugin:** `common/build/plugin/`
-- **Release archive:** `release/PluginTemplatePlugin-*-v*.zip`
+- **Release archive:** `release/WifiScanPlugin-*-v*.zip`
 
 ---
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> Android Builds
+### <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="20"> Android Builds
 
 #### Quick Reference
 
@@ -717,7 +717,7 @@ If using Android Studio, make sure to open the root Gradle project from the `com
 
 ---
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> iOS Builds
+### <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="20"> iOS Builds
 
 #### Quick Reference
 
@@ -821,14 +821,14 @@ The iOS build process involves several steps that are orchestrated automatically
 - **Godot iOS Simulator library (test runs only):** `<godot dir>/bin/libgodot.ios.template_debug.arm64.simulator.a`, downloaded automatically by `downloadGodotiOSLibrary` the first time `testiOS` runs
 - **Build artifacts:** `ios/build/`
 - **xcarchives:** `ios/build/lib/ios_debug.xcarchive`, `ios_release.xcarchive`, `sim_debug.xcarchive`, `sim_release.xcarchive`
-- **Plugin XCFrameworks:** `ios/build/framework/PluginTemplatePlugin.debug.xcframework`, `PluginTemplatePlugin.release.xcframework`
-- **Release archive:** `release/PluginTemplatePlugin-iOS-v*.zip`
+- **Plugin XCFrameworks:** `ios/build/framework/WifiScanPlugin.debug.xcframework`, `WifiScanPlugin.release.xcframework`
+- **Release archive:** `release/WifiScanPlugin-iOS-v*.zip`
 
 > **Note:** Release archives (iOS and Multi) contain only the plugin's own xcframeworks. SPM dependency xcframeworks are intentionally excluded — they are fetched and linked by Xcode at Godot iOS export time using the `Package.resolved` committed with the Xcode project.
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Code Formatting
+## <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="24"> Code Formatting
 
 The project enforces consistent formatting across all source languages. Two aggregate tasks are available via the main build script:
 
@@ -865,7 +865,7 @@ Sub-tasks that require external tools (`ktlint`, `shellcheck`, `editorconfig-che
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Testing
+## <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="24"> Testing
 
 ### Running All Tests
 
@@ -948,10 +948,10 @@ iOS tests are written with **XCTest** and live under `ios/src/test/unit/`. There
 
 | File | Language | Coverage |
 |------|----------|---------|
-| `PluginTemplateTests.swift` | Swift | `PluginTemplate` class — init, `isActiveKey`, `onThisHappened` callback, ObjC bridging, concurrency |
-| `PluginTemplateLoggerTests.mm` | Objective-C++ | `plugin_template_log` global — initialization, all log levels, format string handling |
+| `WifiScanTests.swift` | Swift | `WifiScan` class — init, `isActiveKey`, `onThisHappened` callback, ObjC bridging, concurrency |
+| `WifiScanLoggerTests.mm` | Objective-C++ | `wifi_scan_log` global — initialization, all log levels, format string handling |
 
-The tests are compiled into the `plugin_template_plugin_tests` Xcode test bundle target, which declares a dependency on the main `plugin_template_plugin` static library target. The Xcode scheme used by the build system is `plugin_template_plugin_tests`, run against the `plugin.xcodeproj/project.xcworkspace` workspace (rather than the bare `.xcodeproj`) so that SPM test dependencies resolve correctly.
+The tests are compiled into the `wifi_scan_plugin_tests` Xcode test bundle target, which declares a dependency on the main `wifi_scan_plugin` static library target. The Xcode scheme used by the build system is `wifi_scan_plugin_tests`, run against the `plugin.xcodeproj/project.xcworkspace` workspace (rather than the bare `.xcodeproj`) so that SPM test dependencies resolve correctly.
 
 #### Running iOS tests
 
@@ -978,7 +978,7 @@ Running `testiOS` triggers the following, in order:
    ```
    xcodebuild test
      -workspace ios/plugin.xcodeproj/project.xcworkspace
-     -scheme plugin_template_plugin_tests
+     -scheme wifi_scan_plugin_tests
      -destination 'id=<booted simulator UDID>'
      -derivedDataPath ios/build/DerivedData
      -resultBundlePath ios/build/TestResults/testiOS.xcresult
@@ -1002,26 +1002,26 @@ The test target is wired into the Xcode project as follows:
 
 | Concern | Detail |
 |---------|--------|
-| Target name | `plugin_template_plugin_tests` |
+| Target name | `wifi_scan_plugin_tests` |
 | Product type | `com.apple.product-type.bundle.unit-test` |
-| Scheme file | `ios/plugin.xcodeproj/xcshareddata/xcschemes/plugin_template_plugin_tests.xcscheme` |
-| Linked library | `libplugin_template_plugin.a` (the main plugin target) |
-| Target dependency | `plugin_template_plugin` (built before tests run) |
-| Header search paths | `$(SRCROOT)/src`, `$(CONFIGURATION_TEMP_DIR)/plugin_template_plugin.build/DerivedSources` |
+| Scheme file | `ios/plugin.xcodeproj/xcshareddata/xcschemes/wifi_scan_plugin_tests.xcscheme` |
+| Linked library | `libwifi_scan_plugin.a` (the main plugin target) |
+| Target dependency | `wifi_scan_plugin` (built before tests run) |
+| Header search paths | `$(SRCROOT)/src`, `$(CONFIGURATION_TEMP_DIR)/wifi_scan_plugin.build/DerivedSources` |
 
 #### Writing new iOS tests
 
-Swift tests: add a new `XCTestCase` subclass to `ios/src/test/unit/` and register the file in the `plugin_template_plugin_tests` target's Sources build phase in `project.pbxproj`.
+Swift tests: add a new `XCTestCase` subclass to `ios/src/test/unit/` and register the file in the `wifi_scan_plugin_tests` target's Sources build phase in `project.pbxproj`.
 
-Objective-C++ tests: add a `.mm` file to `ios/src/test/unit/`. Import `plugin_template_logger.h` for logger access or `plugin_template_plugin.h` for the plugin class. Add the file to the Sources build phase the same way.
+Objective-C++ tests: add a `.mm` file to `ios/src/test/unit/`. Import `wifi_scan_logger.h` for logger access or `wifi_scan_plugin.h` for the plugin class. Add the file to the Sources build phase the same way.
 
-> **Note on Godot engine classes:** `PluginTemplatePlugin` (the `Object` subclass), `plugin_template_plugin_init()`, and `plugin_template_plugin_deinit()` all depend on `memnew`/`memdelete` and `Engine::get_singleton()`, which are Godot engine internals unavailable in a plain XCTest host. Test those paths using GDScript integration tests via the Godot editor or the [GUT](https://github.com/bitwes/Gut) framework instead.
+> **Note on Godot engine classes:** `WifiScanPlugin` (the `Object` subclass), `wifi_scan_plugin_init()`, and `wifi_scan_plugin_deinit()` all depend on `memnew`/`memdelete` and `Engine::get_singleton()`, which are Godot engine internals unavailable in a plain XCTest host. Test those paths using GDScript integration tests via the Godot editor or the [GUT](https://github.com/bitwes/Gut) framework instead.
 
 ---
 
 ### Integration Tests (headless Godot)
 
-The integration tests start the Godot editor binary in headless mode (no window) and check the plugin's GDScript side: that the generated addon files load without errors, and that the `PluginTemplate` node behaves correctly when the mobile (Android/iOS) part of the plugin is missing, as on desktop. They use a small custom runner and do not need the Android SDK, Xcode, or a device. Supported on macOS and Linux.
+The integration tests start the Godot editor binary in headless mode (no window) and check the plugin's GDScript side: that the generated addon files load without errors, and that the `WifiScan` node behaves correctly when the mobile (Android/iOS) part of the plugin is missing, as on desktop. They use a small custom runner and do not need the Android SDK, Xcode, or a device. Supported on macOS and Linux.
 
 #### Enabling
 
@@ -1072,8 +1072,8 @@ addon/src/test/integration/
 │   ├-- IntegrationTest.gd           # Base class for test suites (assertions, expect_error)
 │   └-- ErrorCollector.gd            # Captures engine errors so unexpected ones fail the test
 └-- tests/
-    ├-- test_plugin_template_loading.gd          # Addon files load without errors
-    └-- test_plugin_template_without_native.gd   # Behavior when the mobile plugin is missing
+    ├-- test_wifi_scan_loading.gd          # Addon files load without errors
+    └-- test_wifi_scan_without_native.gd   # Behavior when the mobile plugin is missing
 ```
 
 #### Writing new integration tests
@@ -1087,7 +1087,7 @@ extends IntegrationTest
 
 
 func test_node_can_be_added_to_tree() -> void:
-	var __node: PluginTemplate = PluginTemplate.new()
+	var __node: WifiScan = WifiScan.new()
 	tree.root.add_child(__node)
 	await wait_frames()
 	expect_warning("singleton not found")  # Expected: no native plugin on desktop
@@ -1143,7 +1143,7 @@ Run the demo project on an Android device or simulator directly from Godot edito
    ```bash
    # Export Android build from Godot editor, then:
    adb install demo/export/android/demo.apk
-   adb logcat | grep -i PluginTemplate
+   adb logcat | grep -i WifiScan
    ```
 
 4. **iOS — run from Xcode:**
@@ -1156,7 +1156,7 @@ Run the demo project on an iOS device or simulator directly from Godot editor or
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Creating Releases
+## <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="24"> Creating Releases
 
 ### Full Multi-Platform Release
 
@@ -1166,9 +1166,9 @@ Run the demo project on an iOS device or simulator directly from Godot editor or
 ```
 
 This creates:
-- `release/PluginTemplatePlugin-Android-v*.zip`
-- `release/PluginTemplatePlugin-iOS-v*.zip`
-- `release/PluginTemplatePlugin-Multi-v*.zip` (combined)
+- `release/WifiScanPlugin-Android-v*.zip`
+- `release/WifiScanPlugin-iOS-v*.zip`
+- `release/WifiScanPlugin-Multi-v*.zip` (combined)
 
 ### Platform-Specific Releases
 
@@ -1202,7 +1202,7 @@ This creates:
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> GitHub Actions Workflows
+## <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="24"> GitHub Actions Workflows
 
 This document describes each GitHub Actions workflow in `.github/workflows/`, covering what it does, when it runs, and which tools it relies on.
 
@@ -1536,9 +1536,9 @@ Several workflows reference local composite actions under `.github/actions/` rat
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Installation
+## <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="24"> Installation
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> Installing to Demo App
+### <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="20"> Installing to Demo App
 
 ```bash
 # Install both platforms
@@ -1548,19 +1548,19 @@ Several workflows reference local composite actions under `.github/actions/` rat
 ./script/build.sh -d
 ```
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="20"> Installing to Your Project
+### <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="20"> Installing to Your Project
 
 ```bash
 # Using install script
-./script/install.sh -t /path/to/your/project -z /path/to/PluginTemplatePlugin-*.zip
+./script/install.sh -t /path/to/your/project -z /path/to/WifiScanPlugin-*.zip
 
 # Example
-./script/install.sh -t ~/MyGame -z release/PluginTemplatePlugin-Multi-v1.0.zip
+./script/install.sh -t ~/MyGame -z release/WifiScanPlugin-Multi-v1.0.zip
 ```
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Troubleshooting
+## <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="24"> Troubleshooting
 
 ### Common Build Issues
 
@@ -1676,16 +1676,16 @@ rm -rf common/build-logic/bin common/build-logic/build common/build-logic/.gradl
 **Problem:** iOS tests fail with "scheme not found" error
 ```bash
 # The scheme file must exist at:
-#   ios/plugin.xcodeproj/xcshareddata/xcschemes/plugin_template_plugin_tests.xcscheme
+#   ios/plugin.xcodeproj/xcshareddata/xcschemes/wifi_scan_plugin_tests.xcscheme
 # and the test target must be listed in the targets array of project.pbxproj.
 # Verify both are present:
-find ios/plugin.xcodeproj -name "plugin_template_plugin_tests.xcscheme"
-grep "plugin_template_plugin_tests" ios/plugin.xcodeproj/project.pbxproj
+find ios/plugin.xcodeproj -name "wifi_scan_plugin_tests.xcscheme"
+grep "wifi_scan_plugin_tests" ios/plugin.xcodeproj/project.pbxproj
 ```
 
 **Problem:** iOS tests fail with "module not found" or linker errors
 ```bash
-# The test target links against libplugin_template_plugin.a.
+# The test target links against libwifi_scan_plugin.a.
 # Ensure the main target was built before running tests:
 ./script/build_ios.sh -b   # build first
 ./script/build_ios.sh -t   # then test
@@ -1693,7 +1693,7 @@ grep "plugin_template_plugin_tests" ios/plugin.xcodeproj/project.pbxproj
 
 **Problem:** iOS tests fail with Godot engine symbol errors (memnew, Engine::get_singleton)
 ```bash
-# Tests that exercise PluginTemplatePlugin (the Godot Object subclass) or the
+# Tests that exercise WifiScanPlugin (the Godot Object subclass) or the
 # bootstrap init/deinit functions require the Godot engine, which is not
 # available in the XCTest host. Move those tests to GDScript integration tests.
 ```
@@ -1709,13 +1709,13 @@ xcrun simctl list devices available
 
 ### Getting Help
 
-- Check existing [GitHub Issues](https://github.com/godot-mobile-plugins/godot-plugin-template/issues)
-- Check existing [GitHub Discussions](https://github.com/godot-mobile-plugins/godot-plugin-template/discussions)
+- Check existing [GitHub Issues](https://github.com/MAsif786/godot-wifi-scan/issues)
+- Check existing [GitHub Discussions](https://github.com/MAsif786/godot-wifi-scan/discussions)
 - Review [Godot documentation](https://docs.godotengine.org/)
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Contributing Guidelines
+## <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="24"> Contributing Guidelines
 
 ### Code Style
 
@@ -1775,7 +1775,7 @@ Include:
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-plugin-template/main/addon/src/main/icon.png" width="24"> Additional Resources
+## <img src="https://raw.githubusercontent.com/MAsif786/godot-wifi-scan/main/addon/src/main/icon.png" width="24"> Additional Resources
 
 - [Godot Engine Documentation](https://docs.godotengine.org/)
 - [Android Developer Documentation](https://developer.android.com/)

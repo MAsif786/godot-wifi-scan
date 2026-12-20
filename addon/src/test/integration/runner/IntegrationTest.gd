@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2026-present https://github.com/<<GitHubUsername>>
+# Copyright (c) 2026-present https://github.com/MAsif786
 #
 
 # Base class for integration test suites. Each file in res://tests/ extends this class; every

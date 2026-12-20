@@ -1,13 +1,13 @@
 #
-# Copyright (c) 2026-present https://github.com/<<GitHubUsername>>
+# Copyright (c) 2026-present https://github.com/MAsif786
 #
 
 # Checks that the generated addon files load in headless Godot without errors.
 extends IntegrationTest
 
-const ADDON_DIR: String = "res://addons/PluginTemplatePlugin"
+const ADDON_DIR: String = "res://addons/WifiScanPlugin"
 const SHARED_DIR: String = "res://addons/GMPShared"
-const PLUGIN_NAME: String = "PluginTemplatePlugin"
+const PLUGIN_NAME: String = "WifiScanPlugin"
 const TOKEN_PATTERN: String = "@[A-Za-z]+@"
 const GMP_MENU_DIR: String = "res://addons/GMPShared/menu"
 
@@ -35,14 +35,14 @@ func test_plugin_classes_are_registered() -> void:
 	var __classes: Array[String] = []
 	for __entry in ProjectSettings.get_global_class_list():
 		__classes.append(__entry["class"])
-	assert_true("PluginTemplate" in __classes, "class_name PluginTemplate must be registered")
+	assert_true("WifiScan" in __classes, "class_name WifiScan must be registered")
 	assert_true("GmpLogger" in __classes, "class_name GmpLogger must be registered")
 
 
 func test_node_script_loads_without_errors() -> void:
-	var __script: GDScript = load(ADDON_DIR.path_join("PluginTemplate.gd"))
-	assert_not_null(__script, "PluginTemplate.gd must load")
-	assert_true(__script.can_instantiate(), "PluginTemplate.gd must compile")
+	var __script: GDScript = load(ADDON_DIR.path_join("WifiScan.gd"))
+	assert_not_null(__script, "WifiScan.gd must load")
+	assert_true(__script.can_instantiate(), "WifiScan.gd must compile")
 	assert_eq(__script.get_script_constant_map().get("PLUGIN_SINGLETON_NAME"), PLUGIN_NAME)
 
 

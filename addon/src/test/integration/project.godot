@@ -8,4 +8,4 @@ config_version=5
 
 [application]
 
-config/name="PluginTemplate Integration Tests"
+config/name="WifiScan Integration Tests"

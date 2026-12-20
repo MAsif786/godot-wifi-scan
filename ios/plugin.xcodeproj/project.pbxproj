@@ -7,15 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0721C6A22F82629000A9BA75 /* libplugin_template_plugin.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 90CAAA9424E71FF10013969F /* libplugin_template_plugin.a */; };
+		0721C6A22F82629000A9BA75 /* libwifi_scan_plugin.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 90CAAA9424E71FF10013969F /* libwifi_scan_plugin.a */; };
 		0721C6C12F82639B00A9BA75 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0721C6C02F82639B00A9BA75 /* XCTest.framework */; platformFilter = ios; };
-		0721C6D22F82700000A9BA75 /* PluginTemplateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0721C6D02F82700000A9BA75 /* PluginTemplateTests.swift */; };
-		0721C6D32F82700000A9BA75 /* PluginTemplateLoggerTests.mm in Sources */ = {isa = PBXBuildFile; fileRef = 0721C6D12F82700000A9BA75 /* PluginTemplateLoggerTests.mm */; };
-		077F161C2FE7A01F00FFFBA5 /* plugin_template_logger.mm in Sources */ = {isa = PBXBuildFile; fileRef = 077F16142FE7A01F00FFFBA5 /* plugin_template_logger.mm */; };
-		077F161D2FE7A01F00FFFBA5 /* plugin_template_plugin.mm in Sources */ = {isa = PBXBuildFile; fileRef = 077F16162FE7A01F00FFFBA5 /* plugin_template_plugin.mm */; };
-		077F161E2FE7A01F00FFFBA5 /* plugin_template_plugin_bootstrap.mm in Sources */ = {isa = PBXBuildFile; fileRef = 077F16182FE7A01F00FFFBA5 /* plugin_template_plugin_bootstrap.mm */; };
-		077F161F2FE7A01F00FFFBA5 /* PluginTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 077F161A2FE7A01F00FFFBA5 /* PluginTemplate.swift */; };
-		07A134692FE7735400F7EB07 /* PluginTemplateTestFixtures.mm in Sources */ = {isa = PBXBuildFile; fileRef = 07A134682FE7735400F7EB07 /* PluginTemplateTestFixtures.mm */; };
+		0721C6D22F82700000A9BA75 /* WifiScanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0721C6D02F82700000A9BA75 /* WifiScanTests.swift */; };
+		0721C6D32F82700000A9BA75 /* WifiScanLoggerTests.mm in Sources */ = {isa = PBXBuildFile; fileRef = 0721C6D12F82700000A9BA75 /* WifiScanLoggerTests.mm */; };
+		077F161C2FE7A01F00FFFBA5 /* wifi_scan_logger.mm in Sources */ = {isa = PBXBuildFile; fileRef = 077F16142FE7A01F00FFFBA5 /* wifi_scan_logger.mm */; };
+		077F161D2FE7A01F00FFFBA5 /* wifi_scan_plugin.mm in Sources */ = {isa = PBXBuildFile; fileRef = 077F16162FE7A01F00FFFBA5 /* wifi_scan_plugin.mm */; };
+		077F161E2FE7A01F00FFFBA5 /* wifi_scan_plugin_bootstrap.mm in Sources */ = {isa = PBXBuildFile; fileRef = 077F16182FE7A01F00FFFBA5 /* wifi_scan_plugin_bootstrap.mm */; };
+		077F161F2FE7A01F00FFFBA5 /* WifiScan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 077F161A2FE7A01F00FFFBA5 /* WifiScan.swift */; };
+		07A134692FE7735400F7EB07 /* WifiScanTestFixtures.mm in Sources */ = {isa = PBXBuildFile; fileRef = 07A134682FE7735400F7EB07 /* WifiScanTestFixtures.mm */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -31,21 +31,21 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		0721C69E2F82629000A9BA75 /* plugin_template_plugin_tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = plugin_template_plugin_tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0721C69E2F82629000A9BA75 /* wifi_scan_plugin_tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = wifi_scan_plugin_tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		0721C6C02F82639B00A9BA75 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = Platforms/iPhoneOS.platform/Developer/Library/Frameworks/XCTest.framework; sourceTree = DEVELOPER_DIR; };
-		0721C6D02F82700000A9BA75 /* PluginTemplateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginTemplateTests.swift; sourceTree = "<group>"; };
-		0721C6D12F82700000A9BA75 /* PluginTemplateLoggerTests.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = PluginTemplateLoggerTests.mm; sourceTree = "<group>"; };
-		077F16132FE7A01F00FFFBA5 /* plugin_template_logger.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = plugin_template_logger.h; sourceTree = "<group>"; };
-		077F16142FE7A01F00FFFBA5 /* plugin_template_logger.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = plugin_template_logger.mm; sourceTree = "<group>"; };
-		077F16152FE7A01F00FFFBA5 /* plugin_template_plugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = plugin_template_plugin.h; sourceTree = "<group>"; };
-		077F16162FE7A01F00FFFBA5 /* plugin_template_plugin.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = plugin_template_plugin.mm; sourceTree = "<group>"; };
-		077F16172FE7A01F00FFFBA5 /* plugin_template_plugin_bootstrap.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = plugin_template_plugin_bootstrap.h; sourceTree = "<group>"; };
-		077F16182FE7A01F00FFFBA5 /* plugin_template_plugin_bootstrap.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = plugin_template_plugin_bootstrap.mm; sourceTree = "<group>"; };
-		077F16192FE7A01F00FFFBA5 /* plugin_template_plugin-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "plugin_template_plugin-Bridging-Header.h"; sourceTree = "<group>"; };
-		077F161A2FE7A01F00FFFBA5 /* PluginTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginTemplate.swift; sourceTree = "<group>"; };
-		07A134672FE7735400F7EB07 /* PluginTemplateTestFixtures.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PluginTemplateTestFixtures.h; sourceTree = "<group>"; };
-		07A134682FE7735400F7EB07 /* PluginTemplateTestFixtures.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = PluginTemplateTestFixtures.mm; sourceTree = "<group>"; };
-		90CAAA9424E71FF10013969F /* libplugin_template_plugin.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libplugin_template_plugin.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		0721C6D02F82700000A9BA75 /* WifiScanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiScanTests.swift; sourceTree = "<group>"; };
+		0721C6D12F82700000A9BA75 /* WifiScanLoggerTests.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = WifiScanLoggerTests.mm; sourceTree = "<group>"; };
+		077F16132FE7A01F00FFFBA5 /* wifi_scan_logger.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = wifi_scan_logger.h; sourceTree = "<group>"; };
+		077F16142FE7A01F00FFFBA5 /* wifi_scan_logger.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = wifi_scan_logger.mm; sourceTree = "<group>"; };
+		077F16152FE7A01F00FFFBA5 /* wifi_scan_plugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = wifi_scan_plugin.h; sourceTree = "<group>"; };
+		077F16162FE7A01F00FFFBA5 /* wifi_scan_plugin.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = wifi_scan_plugin.mm; sourceTree = "<group>"; };
+		077F16172FE7A01F00FFFBA5 /* wifi_scan_plugin_bootstrap.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = wifi_scan_plugin_bootstrap.h; sourceTree = "<group>"; };
+		077F16182FE7A01F00FFFBA5 /* wifi_scan_plugin_bootstrap.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = wifi_scan_plugin_bootstrap.mm; sourceTree = "<group>"; };
+		077F16192FE7A01F00FFFBA5 /* wifi_scan_plugin-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "wifi_scan_plugin-Bridging-Header.h"; sourceTree = "<group>"; };
+		077F161A2FE7A01F00FFFBA5 /* WifiScan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WifiScan.swift; sourceTree = "<group>"; };
+		07A134672FE7735400F7EB07 /* WifiScanTestFixtures.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WifiScanTestFixtures.h; sourceTree = "<group>"; };
+		07A134682FE7735400F7EB07 /* WifiScanTestFixtures.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = WifiScanTestFixtures.mm; sourceTree = "<group>"; };
+		90CAAA9424E71FF10013969F /* libwifi_scan_plugin.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libwifi_scan_plugin.a; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -54,7 +54,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				0721C6C12F82639B00A9BA75 /* XCTest.framework in Frameworks */,
-				0721C6A22F82629000A9BA75 /* libplugin_template_plugin.a in Frameworks */,
+				0721C6A22F82629000A9BA75 /* libwifi_scan_plugin.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -71,8 +71,8 @@
 		073E18652F835E0400D42B57 /* fixtures */ = {
 			isa = PBXGroup;
 			children = (
-				07A134672FE7735400F7EB07 /* PluginTemplateTestFixtures.h */,
-				07A134682FE7735400F7EB07 /* PluginTemplateTestFixtures.mm */,
+				07A134672FE7735400F7EB07 /* WifiScanTestFixtures.h */,
+				07A134682FE7735400F7EB07 /* WifiScanTestFixtures.mm */,
 			);
 			path = fixtures;
 			sourceTree = "<group>";
@@ -80,8 +80,8 @@
 		073E186F2F835E0400D42B57 /* unit */ = {
 			isa = PBXGroup;
 			children = (
-				0721C6D02F82700000A9BA75 /* PluginTemplateTests.swift */,
-				0721C6D12F82700000A9BA75 /* PluginTemplateLoggerTests.mm */,
+				0721C6D02F82700000A9BA75 /* WifiScanTests.swift */,
+				0721C6D12F82700000A9BA75 /* WifiScanLoggerTests.mm */,
 			);
 			path = unit;
 			sourceTree = "<group>";
@@ -98,14 +98,14 @@
 		077F161B2FE7A01F00FFFBA5 /* main */ = {
 			isa = PBXGroup;
 			children = (
-				077F16132FE7A01F00FFFBA5 /* plugin_template_logger.h */,
-				077F16142FE7A01F00FFFBA5 /* plugin_template_logger.mm */,
-				077F16152FE7A01F00FFFBA5 /* plugin_template_plugin.h */,
-				077F16162FE7A01F00FFFBA5 /* plugin_template_plugin.mm */,
-				077F16172FE7A01F00FFFBA5 /* plugin_template_plugin_bootstrap.h */,
-				077F16182FE7A01F00FFFBA5 /* plugin_template_plugin_bootstrap.mm */,
-				077F16192FE7A01F00FFFBA5 /* plugin_template_plugin-Bridging-Header.h */,
-				077F161A2FE7A01F00FFFBA5 /* PluginTemplate.swift */,
+				077F16132FE7A01F00FFFBA5 /* wifi_scan_logger.h */,
+				077F16142FE7A01F00FFFBA5 /* wifi_scan_logger.mm */,
+				077F16152FE7A01F00FFFBA5 /* wifi_scan_plugin.h */,
+				077F16162FE7A01F00FFFBA5 /* wifi_scan_plugin.mm */,
+				077F16172FE7A01F00FFFBA5 /* wifi_scan_plugin_bootstrap.h */,
+				077F16182FE7A01F00FFFBA5 /* wifi_scan_plugin_bootstrap.mm */,
+				077F16192FE7A01F00FFFBA5 /* wifi_scan_plugin-Bridging-Header.h */,
+				077F161A2FE7A01F00FFFBA5 /* WifiScan.swift */,
 			);
 			path = main;
 			sourceTree = "<group>";
@@ -131,8 +131,8 @@
 		90CAAA9524E71FF10013969F /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				90CAAA9424E71FF10013969F /* libplugin_template_plugin.a */,
-				0721C69E2F82629000A9BA75 /* plugin_template_plugin_tests.xctest */,
+				90CAAA9424E71FF10013969F /* libwifi_scan_plugin.a */,
+				0721C69E2F82629000A9BA75 /* wifi_scan_plugin_tests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -148,9 +148,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		0721C69D2F82629000A9BA75 /* plugin_template_plugin_tests */ = {
+		0721C69D2F82629000A9BA75 /* wifi_scan_plugin_tests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 0721C6A72F82629000A9BA75 /* Build configuration list for PBXNativeTarget "plugin_template_plugin_tests" */;
+			buildConfigurationList = 0721C6A72F82629000A9BA75 /* Build configuration list for PBXNativeTarget "wifi_scan_plugin_tests" */;
 			buildPhases = (
 				0721C69A2F82629000A9BA75 /* Sources */,
 				0721C69B2F82629000A9BA75 /* Frameworks */,
@@ -160,14 +160,14 @@
 			);
 			dependencies = (
 			);
-			name = plugin_template_plugin_tests;
-			productName = plugin_template_plugin_tests;
-			productReference = 0721C69E2F82629000A9BA75 /* plugin_template_plugin_tests.xctest */;
+			name = wifi_scan_plugin_tests;
+			productName = wifi_scan_plugin_tests;
+			productReference = 0721C69E2F82629000A9BA75 /* wifi_scan_plugin_tests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		90CAAA9324E71FF10013969F /* plugin_template_plugin */ = {
+		90CAAA9324E71FF10013969F /* wifi_scan_plugin */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 90CAAA9D24E71FF10013969F /* Build configuration list for PBXNativeTarget "plugin_template_plugin" */;
+			buildConfigurationList = 90CAAA9D24E71FF10013969F /* Build configuration list for PBXNativeTarget "wifi_scan_plugin" */;
 			buildPhases = (
 				90CAAA9024E71FF10013969F /* Sources */,
 				90CAAA9124E71FF10013969F /* Frameworks */,
@@ -177,9 +177,9 @@
 			);
 			dependencies = (
 			);
-			name = plugin_template_plugin;
-			productName = plugin_template_plugin;
-			productReference = 90CAAA9424E71FF10013969F /* libplugin_template_plugin.a */;
+			name = wifi_scan_plugin;
+			productName = wifi_scan_plugin;
+			productReference = 90CAAA9424E71FF10013969F /* libwifi_scan_plugin.a */;
 			productType = "com.apple.product-type.library.static";
 		};
 /* End PBXNativeTarget section */
@@ -215,8 +215,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				90CAAA9324E71FF10013969F /* plugin_template_plugin */,
-				0721C69D2F82629000A9BA75 /* plugin_template_plugin_tests */,
+				90CAAA9324E71FF10013969F /* wifi_scan_plugin */,
+				0721C69D2F82629000A9BA75 /* wifi_scan_plugin_tests */,
 			);
 		};
 /* End PBXProject section */
@@ -236,9 +236,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0721C6D22F82700000A9BA75 /* PluginTemplateTests.swift in Sources */,
-				0721C6D32F82700000A9BA75 /* PluginTemplateLoggerTests.mm in Sources */,
-				07A134692FE7735400F7EB07 /* PluginTemplateTestFixtures.mm in Sources */,
+				0721C6D22F82700000A9BA75 /* WifiScanTests.swift in Sources */,
+				0721C6D32F82700000A9BA75 /* WifiScanLoggerTests.mm in Sources */,
+				07A134692FE7735400F7EB07 /* WifiScanTestFixtures.mm in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -246,10 +246,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				077F161C2FE7A01F00FFFBA5 /* plugin_template_logger.mm in Sources */,
-				077F161D2FE7A01F00FFFBA5 /* plugin_template_plugin.mm in Sources */,
-				077F161E2FE7A01F00FFFBA5 /* plugin_template_plugin_bootstrap.mm in Sources */,
-				077F161F2FE7A01F00FFFBA5 /* PluginTemplate.swift in Sources */,
+				077F161C2FE7A01F00FFFBA5 /* wifi_scan_logger.mm in Sources */,
+				077F161D2FE7A01F00FFFBA5 /* wifi_scan_plugin.mm in Sources */,
+				077F161E2FE7A01F00FFFBA5 /* wifi_scan_plugin_bootstrap.mm in Sources */,
+				077F161F2FE7A01F00FFFBA5 /* WifiScan.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -273,7 +273,7 @@
 				GODOT_DIR = "$(SRCROOT)/godot";
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(CONFIGURATION_TEMP_DIR)/plugin_template_plugin.build/DerivedSources",
+					"$(CONFIGURATION_TEMP_DIR)/wifi_scan_plugin.build/DerivedSources",
 					"$(SRCROOT)/test/fixtures",
 					"$(SRCROOT)/src",
 				);
@@ -344,7 +344,7 @@
 					"-Wl,-dead_strip",
 					"$(GODOT_DIR)/bin/libgodot.ios.template_debug.$(CURRENT_ARCH).simulator.a",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.godotengine.plugin.plugin-template-unit-tests";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.godotengine.plugin.wifi-scan-unit-tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
@@ -374,7 +374,7 @@
 				GODOT_DIR = "$(SRCROOT)/godot";
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(CONFIGURATION_TEMP_DIR)/plugin_template_plugin.build/DerivedSources",
+					"$(CONFIGURATION_TEMP_DIR)/wifi_scan_plugin.build/DerivedSources",
 					"$(SRCROOT)/test/fixtures",
 					"$(SRCROOT)/src",
 				);
@@ -436,7 +436,7 @@
 					"-Wl,-dead_strip",
 					"$(GODOT_DIR)/bin/libgodot.ios.template_debug.$(CURRENT_ARCH).simulator.a",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.godotengine.plugin.plugin-template-unit-tests";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.godotengine.plugin.wifi-scan-unit-tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -635,11 +635,11 @@
 					"$(GODOT_DIR)/platform/ios",
 				);
 				OTHER_LDFLAGS = "$(inherited)";
-				PRODUCT_MODULE_NAME = plugin_template_plugin;
+				PRODUCT_MODULE_NAME = wifi_scan_plugin;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "src/main/plugin_template_plugin-Bridging-Header.h";
-				SWIFT_OBJC_INTERFACE_HEADER_NAME = "plugin_template_plugin-Swift.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "src/main/wifi_scan_plugin-Bridging-Header.h";
+				SWIFT_OBJC_INTERFACE_HEADER_NAME = "wifi_scan_plugin-Swift.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.9;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -709,11 +709,11 @@
 					"$(GODOT_DIR)/platform/ios",
 				);
 				OTHER_LDFLAGS = "$(inherited)";
-				PRODUCT_MODULE_NAME = plugin_template_plugin;
+				PRODUCT_MODULE_NAME = wifi_scan_plugin;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "src/main/plugin_template_plugin-Bridging-Header.h";
-				SWIFT_OBJC_INTERFACE_HEADER_NAME = "plugin_template_plugin-Swift.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "src/main/wifi_scan_plugin-Bridging-Header.h";
+				SWIFT_OBJC_INTERFACE_HEADER_NAME = "wifi_scan_plugin-Swift.h";
 				SWIFT_VERSION = 5.9;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -722,7 +722,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		0721C6A72F82629000A9BA75 /* Build configuration list for PBXNativeTarget "plugin_template_plugin_tests" */ = {
+		0721C6A72F82629000A9BA75 /* Build configuration list for PBXNativeTarget "wifi_scan_plugin_tests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				0721C6A52F82629000A9BA75 /* Debug */,
@@ -740,7 +740,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		90CAAA9D24E71FF10013969F /* Build configuration list for PBXNativeTarget "plugin_template_plugin" */ = {
+		90CAAA9D24E71FF10013969F /* Build configuration list for PBXNativeTarget "wifi_scan_plugin" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				90CAAA9E24E71FF10013969F /* Debug */,
