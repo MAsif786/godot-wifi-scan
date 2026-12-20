@@ -80,8 +80,11 @@ public class WifiScanPlugin extends GodotPlugin {
 	@UsedByGodot
 	public boolean has_permission() {
 		Activity activity = getActivity();
-		return activity != null
-				&& activity.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+		if (activity == null) {
+			return false;
+		}
+		int state = activity.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION);
+		return state == PackageManager.PERMISSION_GRANTED;
 	}
 
 	/** Shows Android's location prompt. The answer arrives as the permission_result signal. */
@@ -138,7 +141,7 @@ public class WifiScanPlugin extends GodotPlugin {
 		return records.toArray();
 	}
 
-	/** The first bytes of the SHA-256 of the hardware address, as hex: stable for a network, not reversible to a name. */
+	/** The first bytes of the SHA-256 of the hardware address, as hex: stable per network, not reversible. */
 	static String shortId(String address) {
 		try {
 			byte[] digest = MessageDigest.getInstance("SHA-256")
