@@ -2,7 +2,7 @@
 // © 2026-present https://github.com/MAsif786
 //
 
-// iOS stub only: iOS does not let ordinary apps scan for nearby Wi-Fi networks, so this plugin is Android only (see docs/README.md).
+// iOS stub only: Wi-Fi scanning is Android only (docs/README.md).
 
 #import "wifi_scan_plugin.h"
 

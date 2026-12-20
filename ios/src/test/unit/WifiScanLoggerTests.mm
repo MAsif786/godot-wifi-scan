@@ -18,8 +18,7 @@
 /// any test code, so by the time this suite executes the global is already set.
 
 - (void)test_pluginTemplateLog_isNotNil {
-	XCTAssertNotEqual(
-			wifi_scan_log, (os_log_t)NULL, @"wifi_scan_log must be initialized before any test runs");
+	XCTAssertNotEqual(wifi_scan_log, (os_log_t)NULL, @"wifi_scan_log must be initialized before any test runs");
 }
 
 - (void)test_pluginTemplateLog_isValidOSLogObject {
@@ -32,15 +31,15 @@
 - (void)test_pluginTemplateLog_acceptsFormatArguments {
 	XCTAssertNoThrow(
 			{
-				os_log_debug(wifi_scan_log, "WifiScanLoggerTests: int=%d float=%f string=%{public}s", 42,
-						3.14, "hello");
+				os_log_debug(
+						wifi_scan_log, "WifiScanLoggerTests: int=%d float=%f string=%{public}s", 42, 3.14, "hello");
 			},
 			@"Formatted os_log writes with multiple argument types must not crash");
 }
 
 - (void)test_pluginTemplateLog_acceptsInfoLevel {
-	XCTAssertNoThrow(os_log_info(wifi_scan_log, "WifiScanLoggerTests: info-level write"),
-			@"Info-level writes must not crash");
+	XCTAssertNoThrow(
+			os_log_info(wifi_scan_log, "WifiScanLoggerTests: info-level write"), @"Info-level writes must not crash");
 }
 
 - (void)test_pluginTemplateLog_acceptsErrorLevel {

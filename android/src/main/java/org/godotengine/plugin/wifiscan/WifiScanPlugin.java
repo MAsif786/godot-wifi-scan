@@ -14,7 +14,6 @@ import android.net.wifi.WifiManager;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -97,14 +96,16 @@ public class WifiScanPlugin extends GodotPlugin {
 			emitSignal(PERMISSION_RESULT_SIGNAL, true);
 			return;
 		}
-		activity.requestPermissions(new String[] { Manifest.permission.ACCESS_FINE_LOCATION }, PERMISSION_REQUEST_CODE);
+		activity.requestPermissions(
+				new String[] { Manifest.permission.ACCESS_FINE_LOCATION }, PERMISSION_REQUEST_CODE);
 	}
 
 	@Override
 	public void onMainRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
 		super.onMainRequestPermissionsResult(requestCode, permissions, grantResults);
 		if (requestCode == PERMISSION_REQUEST_CODE) {
-			emitSignal(PERMISSION_RESULT_SIGNAL, grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED);
+			boolean granted = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+			emitSignal(PERMISSION_RESULT_SIGNAL, granted);
 		}
 	}
 
@@ -137,7 +138,7 @@ public class WifiScanPlugin extends GodotPlugin {
 		return records.toArray();
 	}
 
-	/** The first few bytes of the SHA-256 of the hardware address, as hex: stable for a network, not reversible to a name. */
+	/** The first bytes of the SHA-256 of the hardware address, as hex: stable for a network, not reversible to a name. */
 	static String shortId(String address) {
 		try {
 			byte[] digest = MessageDigest.getInstance("SHA-256")
