@@ -33,6 +33,8 @@ import org.godotengine.godot.plugin.UsedByGodot;
  * channel frequency (MHz) and whether it is open. Network names (SSIDs) never leave this class, because a name such as
  * "Smith_Family_5G" identifies a household. Android needs the location permission to return scan results, and throttles
  * foreground scans to about four every two minutes (a throttled scan returns the previous results).
+ *
+ * <p>Android only. iOS offers no equivalent for ordinary apps.
  */
 public class WifiScanPlugin extends GodotPlugin {
 	public static final String CLASS_NAME = WifiScanPlugin.class.getSimpleName();
